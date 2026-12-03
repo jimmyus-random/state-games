@@ -1,0 +1,254 @@
+[
+  {
+    "id": "knife",
+    "name": "Knife",
+    "type": "weapon",
+    "description": "A short blade, good for close combat and utility tasks.",
+    "stats": { "attack_bonus": 2, "defense_bonus": 0 },
+    "rarity": "common",
+    "cornucopia_zone": "edge"
+  },
+  {
+    "id": "sickle",
+    "name": "Sickle",
+    "type": "weapon",
+    "description": "A curved blade with a wicked hook. Brutal at close range.",
+    "stats": { "attack_bonus": 3, "defense_bonus": 0 },
+    "rarity": "common",
+    "cornucopia_zone": "edge"
+  },
+  {
+    "id": "throwing_stars",
+    "name": "Throwing Stars",
+    "type": "weapon",
+    "description": "A set of five shuriken. Quiet and deadly at range.",
+    "stats": { "attack_bonus": 2, "defense_bonus": 0, "ranged": true, "quantity": 5 },
+    "rarity": "common",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "mace",
+    "name": "Mace",
+    "type": "weapon",
+    "description": "A heavy bludgeon. Slow but devastatingly powerful.",
+    "stats": { "attack_bonus": 4, "defense_bonus": 0 },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "spear",
+    "name": "Spear",
+    "type": "weapon",
+    "description": "A long shaft with a steel tip. Effective at range and in close quarters.",
+    "stats": { "attack_bonus": 4, "defense_bonus": 1, "ranged": true },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "bow_and_arrows",
+    "name": "Bow & Arrows",
+    "type": "weapon",
+    "description": "A recurve bow with a quiver of twelve arrows. Devastating at range.",
+    "stats": { "attack_bonus": 5, "defense_bonus": 0, "ranged": true },
+    "rarity": "uncommon",
+    "cornucopia_zone": "center"
+  },
+  {
+    "id": "sword",
+    "name": "Sword",
+    "type": "weapon",
+    "description": "A short, double-edged blade of arena-forged steel.",
+    "stats": { "attack_bonus": 6, "defense_bonus": 1 },
+    "rarity": "rare",
+    "cornucopia_zone": "center"
+  },
+  {
+    "id": "trident",
+    "name": "Trident",
+    "type": "weapon",
+    "description": "Three-pronged and merciless. Can be thrown or thrusted.",
+    "stats": { "attack_bonus": 5, "defense_bonus": 2, "ranged": true },
+    "rarity": "rare",
+    "cornucopia_zone": "center"
+  },
+  {
+    "id": "helmet",
+    "name": "Helmet",
+    "type": "armor",
+    "description": "A steel cap that absorbs blows to the head.",
+    "stats": { "attack_bonus": 0, "defense_bonus": 2 },
+    "rarity": "common",
+    "cornucopia_zone": "edge"
+  },
+  {
+    "id": "leather_armor",
+    "name": "Leather Armor",
+    "type": "armor",
+    "description": "Hardened hide that dulls blows without slowing movement much.",
+    "stats": { "attack_bonus": 0, "defense_bonus": 3 },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "shield",
+    "name": "Shield",
+    "type": "armor",
+    "description": "A round steel buckler. Blocks slashes and dulls thrusts.",
+    "stats": { "attack_bonus": 0, "defense_bonus": 4 },
+    "rarity": "uncommon",
+    "cornucopia_zone": "center"
+  },
+  {
+    "id": "heavy_armor",
+    "name": "Heavy Armor",
+    "type": "armor",
+    "description": "Plated steel chest piece. Near-impervious to light weapons.",
+    "stats": { "attack_bonus": -1, "defense_bonus": 6 },
+    "rarity": "rare",
+    "cornucopia_zone": "center"
+  },
+  {
+    "id": "rope",
+    "name": "Rope",
+    "type": "tool",
+    "description": "Thirty feet of braided cord. Endless uses.",
+    "stats": { "skill_bonuses": { "trap": 2, "climb": 3, "bind": 3 } },
+    "rarity": "common",
+    "cornucopia_zone": "edge"
+  },
+  {
+    "id": "flint",
+    "name": "Flint & Steel",
+    "type": "tool",
+    "description": "Strikes fire reliably in any dry condition.",
+    "stats": { "skill_bonuses": { "fire": 4, "craft": 2 } },
+    "rarity": "common",
+    "cornucopia_zone": "edge"
+  },
+  {
+    "id": "medical_kit",
+    "name": "Medical Kit",
+    "type": "tool",
+    "description": "Bandages, antiseptic, and basic supplies. Heals wounds when used.",
+    "stats": { "skill_bonuses": { "heal": 5, "cure": 3 }, "heals_wound": true, "uses": 2 },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "map",
+    "name": "Arena Map",
+    "type": "tool",
+    "description": "A rough map of the arena's major features. Priceless intelligence.",
+    "stats": { "skill_bonuses": { "navigation": 3, "find_water": 2, "find_food": 2 } },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "net",
+    "name": "Net",
+    "type": "tool",
+    "description": "A weighted fishing net that doubles as a combat entanglement.",
+    "stats": { "skill_bonuses": { "trap": 4, "fish": 3 } },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "trap_kit",
+    "name": "Trap Kit",
+    "type": "tool",
+    "description": "Snares, wire, and stakes for setting deadfall and pit traps.",
+    "stats": { "skill_bonuses": { "trap": 5, "hunt": 3 } },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "climbing_gear",
+    "name": "Climbing Gear",
+    "type": "tool",
+    "description": "Pitons, hand grips, and cord for scaling vertical terrain.",
+    "stats": { "skill_bonuses": { "climb": 5, "navigate": 2 } },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "camouflage",
+    "name": "Camouflage Kit",
+    "type": "tool",
+    "description": "Dyes and mesh netting for blending into the landscape.",
+    "stats": { "skill_bonuses": { "hide": 5, "ambush": 3 } },
+    "rarity": "rare",
+    "cornucopia_zone": "center"
+  },
+  {
+    "id": "bread",
+    "name": "Bread",
+    "type": "food",
+    "description": "A dense loaf, still soft. It won't last long.",
+    "stats": { "hunger_restore": 30 },
+    "rarity": "common",
+    "cornucopia_zone": "edge"
+  },
+  {
+    "id": "berries",
+    "name": "Wild Berries",
+    "type": "food",
+    "description": "A handful of mixed berries. Sweet and brief.",
+    "stats": { "hunger_restore": 20 },
+    "rarity": "common",
+    "cornucopia_zone": "edge"
+  },
+  {
+    "id": "dried_meat",
+    "name": "Dried Meat",
+    "type": "food",
+    "description": "Salted and smoked. Calorie-dense and long-lasting.",
+    "stats": { "hunger_restore": 45 },
+    "rarity": "common",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "energy_bar",
+    "name": "Energy Bar",
+    "type": "food",
+    "description": "Compressed nutrition. Tastes like nothing, sustains like everything.",
+    "stats": { "hunger_restore": 35, "thirst_restore": 15 },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "feast_pack",
+    "name": "Feast Pack",
+    "type": "food",
+    "description": "A full meal sealed in waxed cloth. The kind they give the favorites.",
+    "stats": { "hunger_restore": 70, "thirst_restore": 20 },
+    "rarity": "rare",
+    "cornucopia_zone": "center"
+  },
+  {
+    "id": "water_bottle",
+    "name": "Water Bottle",
+    "type": "water",
+    "description": "A steel bottle, full. The first thing worth dying for.",
+    "stats": { "thirst_restore": 40 },
+    "rarity": "common",
+    "cornucopia_zone": "edge"
+  },
+  {
+    "id": "canteen",
+    "name": "Canteen",
+    "type": "water",
+    "description": "A large-capacity flask. Holds enough for a full day.",
+    "stats": { "thirst_restore": 60 },
+    "rarity": "uncommon",
+    "cornucopia_zone": "middle"
+  },
+  {
+    "id": "purification_tablet",
+    "name": "Purification Tablets",
+    "type": "water",
+    "description": "Drops any water source into something drinkable.",
+    "stats": { "thirst_restore": 80 },
+    "rarity": "rare",
+    "cornucopia_zone": "center"
+  }
+]

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The State Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+  <!-- ══════════════════ SETUP SCREEN ══════════════════ -->
+  <div id="setup-screen" class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="text-center pt-12 pb-6">
+      <h1 class="text-5xl font-black tracking-widest uppercase text-amber-400">The State Games</h1>
+      <p class="text-gray-400 mt-2 tracking-widest text-sm uppercase">May the odds be ever in your favor</p>
+    </header>
+
+    <!-- Controls bar -->
+    <div class="controls-bar flex flex-wrap gap-6 items-end justify-center px-8 pb-6">
+
+      <!-- State count -->
+      <div class="control-group">
+        <label class="control-label">States</label>
+        <div class="flex items-center gap-2">
+          <input type="range" id="state-count" min="2" max="25" value="12" class="slider" />
+          <span id="state-count-display" class="w-6 text-center font-bold text-amber-400">12</span>
+        </div>
+      </div>
+
+      <!-- Tributes per state -->
+      <div class="control-group">
+        <label class="control-label">Per State</label>
+        <select id="tributes-per-state" class="select-input">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </div>
+
+      <!-- Divider -->
+      <div class="w-px h-10 bg-gray-700 hidden md:block"></div>
+
+      <!-- Profile management -->
+      <div class="control-group">
+        <label class="control-label">Gamemaster Profile</label>
+        <select id="profile-select" class="select-input w-44">
+          <option value="">— New Profile —</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label class="control-label">Profile Name</label>
+        <input type="text" id="profile-name-input" placeholder="Name..." class="text-input w-36" />
+      </div>
+
+      <div class="flex gap-2 items-end">
+        <button id="btn-save-profile" class="btn-secondary" disabled>Save</button>
+        <button id="btn-export-profile" class="btn-secondary">Export</button>
+        <label class="btn-secondary cursor-pointer">
+          Import
+          <input type="file" id="btn-import-profile" accept=".json" class="hidden" />
+        </label>
+        <button id="btn-delete-profile" class="btn-danger">Delete</button>
+      </div>
+    </div>
+
+    <!-- Tribute grid -->
+    <div id="tribute-grid" class="tribute-grid flex-1 px-6 pb-4 overflow-y-auto"></div>
+
+    <!-- Begin button -->
+    <div class="text-center py-8">
+      <button id="btn-begin" class="btn-primary text-xl px-12 py-4 tracking-widest">
+        BEGIN THE GAMES
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════ GAME SCREEN ══════════════════ -->
+  <div id="game-screen" class="hidden h-screen flex flex-col overflow-hidden">
+
+    <!-- Top bar -->
+    <div class="game-topbar flex items-center gap-4 px-6 py-3 border-b border-gray-800">
+      <div>
+        <div id="phase-title" class="text-xl font-black tracking-widest text-amber-400 uppercase">THE CORNUCOPIA</div>
+        <div id="phase-subtitle" class="text-xs text-gray-400 tracking-wide"></div>
+      </div>
+    </div>
+
+    <!-- Main layout: left = events + history, right = sidebar -->
+    <div class="flex flex-1 overflow-hidden">
+
+      <!-- Left panel -->
+      <div class="flex flex-col flex-1 overflow-hidden">
+
+        <!-- Current phase event log -->
+        <div id="phase-content" class="flex-1 overflow-y-auto px-6 py-4">
+          <div id="event-log" class="space-y-2"></div>
+        </div>
+
+        <!-- History accordion -->
+        <div class="border-t border-gray-800">
+          <div class="px-6 py-2 text-xs text-gray-500 uppercase tracking-widest font-bold">History</div>
+          <div id="phase-history" class="max-h-40 overflow-y-auto px-6 pb-2 space-y-1"></div>
+        </div>
+
+        <!-- Next phase button -->
+        <div class="border-t border-gray-800 px-6 py-4 text-center">
+          <button id="btn-next-phase" class="btn-primary px-10 py-3 tracking-widest text-lg">
+            Sound the Gong →
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Right sidebar -->
+      <div class="sidebar border-l border-gray-800 flex flex-col overflow-hidden">
+        <div class="sidebar-header flex items-center justify-between px-4 py-3 border-b border-gray-800">
+          <span class="font-bold text-sm uppercase tracking-widest">Tributes</span>
+          <span id="sidebar-alive-count" class="text-amber-400 font-bold">24</span>
+        </div>
+
+        <!-- Status key -->
+        <details class="border-b border-gray-800">
+          <summary class="sidebar-key-summary px-4 py-2 cursor-pointer text-xs text-gray-500 uppercase tracking-widest select-none">Key</summary>
+          <div class="sidebar-key px-4 py-3 space-y-2">
+            <div class="key-section-label">Border color</div>
+            <div class="key-row"><span class="key-swatch" style="border-color:#10B981"></span>Healthy</div>
+            <div class="key-row"><span class="key-swatch" style="border-color:#F59E0B"></span>Mildly depleted</div>
+            <div class="key-row"><span class="key-swatch" style="border-color:#F97316"></span>Wounded or hungry</div>
+            <div class="key-row"><span class="key-swatch" style="border-color:#EF4444"></span>Critical condition</div>
+            <div class="key-section-label mt-2">Status icons</div>
+            <div class="key-row">⚔ Wounded</div>
+            <div class="key-row">💀 Starving</div>
+            <div class="key-row">🌾 Hungry</div>
+            <div class="key-row">🏜 Parched</div>
+            <div class="key-row">💧 Thirsty</div>
+            <div class="key-row">🏕 Sheltered</div>
+            <div class="key-row">👁 Hidden</div>
+            <div class="key-section-label mt-2">Sections</div>
+            <div class="key-row"><span class="key-dot"></span>Alliance — lists allies</div>
+            <div class="key-row">📦 Inventory — carried items</div>
+          </div>
+        </details>
+
+        <div class="flex-1 overflow-y-auto">
+          <div id="sidebar-alive" class="sidebar-section"></div>
+
+          <!-- Dead section -->
+          <details id="dead-section" class="border-t border-gray-800">
+            <summary class="sidebar-header px-4 py-2 cursor-pointer text-xs uppercase tracking-widest text-gray-500 flex justify-between items-center">
+              <span>Fallen</span>
+              <span id="sidebar-dead-count" class="text-gray-500">0</span>
+            </summary>
+            <div id="sidebar-dead" class="sidebar-section opacity-60"></div>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════ FALLEN OVERLAY ══════════════════ -->
+  <div id="fallen-overlay" class="hidden fixed inset-0 bg-gray-950 bg-opacity-95 z-50 flex flex-col items-center justify-start overflow-y-auto py-12">
+    <div id="fallen-title" class="text-3xl font-black tracking-widest uppercase text-red-500 mb-8">THE FALLEN</div>
+    <div id="fallen-cards" class="space-y-6 w-full max-w-2xl px-6"></div>
+    <button id="btn-fallen-continue" class="mt-10 btn-primary px-10 py-3 tracking-widest">
+      Continue →
+    </button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

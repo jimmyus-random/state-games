@@ -1,0 +1,133 @@
+[
+  {
+    "id": "hunter",
+    "name": "Hunter",
+    "description": "Skilled tracker and predator, comfortable in the wilderness.",
+    "background_templates": [
+      "{name} grew up hunting deer in the forests of {state}, able to track prey for miles before moving in for the kill. The arena is just another stretch of wilderness.",
+      "{name} learned to set snares before they could read, raised by a family that lived entirely off the land in {state}. Hunger has never been a stranger.",
+      "From {state}, {name} spent every autumn in the deep woods, learning patience and precision. They have never hesitated at the final moment."
+    ],
+    "attribute_modifiers": { "STR": 3, "AGI": 2, "PER": 2, "INT": 0, "WIS": 0, "CHA": -1, "CON": 1 },
+    "alliance_modifier": 0,
+    "starting_item_weights": { "knife": 3, "bow_and_arrows": 2, "rope": 2, "trap_kit": 2, "dried_meat": 1 }
+  },
+  {
+    "id": "survivalist",
+    "name": "Survivalist",
+    "description": "Expert at finding food, water, and shelter in any terrain.",
+    "background_templates": [
+      "{name} once spent three weeks alone in the wilderness of {state} with nothing but a knife and the clothes on their back — and came out heavier than they went in.",
+      "Growing up in rural {state}, {name} was taught that the land provides everything you need, if you know where to look. They always know where to look.",
+      "{name} has survived every extreme {state} could throw at them: floods, droughts, and blizzards. The arena is just one more test."
+    ],
+    "attribute_modifiers": { "STR": 0, "AGI": 1, "PER": 3, "INT": 1, "WIS": 2, "CHA": -1, "CON": 2 },
+    "alliance_modifier": 5,
+    "starting_item_weights": { "flint": 3, "rope": 2, "map": 2, "water_bottle": 2, "bread": 1 }
+  },
+  {
+    "id": "strategist",
+    "name": "Strategist",
+    "description": "Calculating and methodical, plans several moves ahead.",
+    "background_templates": [
+      "{name} won the state chess championship three years running and can read a situation the way most people read a book — quickly and completely. From {state}, they came prepared.",
+      "While others from {state} trained their bodies, {name} trained their mind. Every decision is a calculation. The arena is solvable.",
+      "{name} has spent years studying conflict, history, and human behavior in {state}. They know what people do when they are afraid — and they know how to use it."
+    ],
+    "attribute_modifiers": { "STR": -1, "AGI": 0, "PER": 1, "INT": 3, "WIS": 3, "CHA": 1, "CON": -1 },
+    "alliance_modifier": 10,
+    "starting_item_weights": { "map": 3, "trap_kit": 2, "knife": 1, "flint": 2, "rope": 1 }
+  },
+  {
+    "id": "charmer",
+    "name": "Charmer",
+    "description": "Naturally charismatic, forges alliances and reads people effortlessly.",
+    "background_templates": [
+      "{name} could talk their way out of anything back in {state}. They have been doing it since childhood and they have never met a stranger they couldn't befriend.",
+      "Raised in a large family in {state}, {name} learned early that cooperation keeps everyone alive. They are the person who makes you feel like the most important person in the room.",
+      "From {state}, {name} has always known that the most dangerous weapon is trust — and they know exactly how to earn it."
+    ],
+    "attribute_modifiers": { "STR": -1, "AGI": 0, "PER": 0, "INT": 1, "WIS": 2, "CHA": 4, "CON": 0 },
+    "alliance_modifier": 20,
+    "starting_item_weights": { "bread": 2, "water_bottle": 2, "knife": 1, "medical_kit": 2, "energy_bar": 2 }
+  },
+  {
+    "id": "brute",
+    "name": "Brute",
+    "description": "Massively powerful but prone to impulsive decisions.",
+    "background_templates": [
+      "{name} has been the largest person in every room they've ever entered. From {state}, they come to the arena with hands like sledgehammers and a temper to match.",
+      "In {state}, {name} once flipped a truck off a frozen road with their bare hands. No one asked them to. That is the kind of tribute they are.",
+      "{name} grew up working the hardest labor {state} had to offer. Their body is a weapon, blunt and reliable. Strategy is for people who aren't strong enough."
+    ],
+    "attribute_modifiers": { "STR": 4, "AGI": -1, "PER": 0, "INT": -2, "WIS": -1, "CHA": 0, "CON": 3 },
+    "alliance_modifier": -10,
+    "starting_item_weights": { "mace": 3, "sword": 2, "heavy_armor": 1, "dried_meat": 2, "knife": 1 }
+  },
+  {
+    "id": "scout",
+    "name": "Scout",
+    "description": "Blindingly fast and perceptive, master of movement and escape.",
+    "background_templates": [
+      "{name} ran track in {state} and would have competed nationally if the selection had not come first. They have never been caught if they did not want to be.",
+      "From {state}, {name} spent their youth running the hills and ridgelines, learning every inch of the terrain. They move through the world like smoke.",
+      "{name} worked as a courier through the roughest parts of {state} — fast, quiet, and gone before you knew they were there."
+    ],
+    "attribute_modifiers": { "STR": 1, "AGI": 4, "PER": 2, "INT": 0, "WIS": 1, "CHA": 0, "CON": -1 },
+    "alliance_modifier": 0,
+    "starting_item_weights": { "knife": 2, "climbing_gear": 2, "camouflage": 2, "throwing_stars": 2, "rope": 1 }
+  },
+  {
+    "id": "healer",
+    "name": "Healer",
+    "description": "Medically trained, sustains themselves and allies through injury.",
+    "background_templates": [
+      "{name} trained as a field medic in {state} and has seen more than their share of wounds. They know precisely what the human body can survive — and what it cannot.",
+      "From a family of healers in {state}, {name} grew up treating injuries that most would consider fatal. They carry knowledge no inventory can replicate.",
+      "{name} worked the emergency wards in {state} for two years before the selection. They have held lives together with nothing but their hands and their training."
+    ],
+    "attribute_modifiers": { "STR": -1, "AGI": 0, "PER": 1, "INT": 2, "WIS": 3, "CHA": 2, "CON": 2 },
+    "alliance_modifier": 15,
+    "starting_item_weights": { "medical_kit": 4, "purification_tablet": 2, "water_bottle": 2, "rope": 1, "bread": 1 }
+  },
+  {
+    "id": "coward",
+    "name": "Coward",
+    "description": "Avoids confrontation at all costs — and survives longer for it.",
+    "background_templates": [
+      "{name} has never won a fight, but they have never lost one either — because they always ran. From {state}, they come to the arena having perfected the art of disappearing.",
+      "In {state}, everyone dismissed {name} as timid. What they missed was that {name} has thought more carefully about survival than anyone they have ever met.",
+      "{name} spent their childhood hiding from bigger kids in {state} and found that the wilderness is a far better place to hide than any building. They have been invisible ever since."
+    ],
+    "attribute_modifiers": { "STR": -2, "AGI": 3, "PER": 1, "INT": 1, "WIS": 0, "CHA": -1, "CON": 0 },
+    "alliance_modifier": -5,
+    "starting_item_weights": { "camouflage": 3, "rope": 2, "water_bottle": 2, "bread": 2, "flint": 1 }
+  },
+  {
+    "id": "leader",
+    "name": "Leader",
+    "description": "Commands loyalty naturally and elevates everyone around them.",
+    "background_templates": [
+      "{name} captained every team they ever joined in {state} and never once lost a vote for the leadership position. They are the person everyone follows without being asked.",
+      "From {state}, {name} has the rare ability to make strangers feel like allies within minutes. It is not manipulation — it is something rarer. They actually care.",
+      "{name} organized relief efforts in {state} after the last big storm. People they had never met worked themselves to exhaustion because {name} asked them to."
+    ],
+    "attribute_modifiers": { "STR": 1, "AGI": 0, "PER": 1, "INT": 1, "WIS": 2, "CHA": 3, "CON": 1 },
+    "alliance_modifier": 25,
+    "starting_item_weights": { "sword": 1, "medical_kit": 2, "map": 2, "bread": 2, "water_bottle": 2 }
+  },
+  {
+    "id": "wildcard",
+    "name": "Wildcard",
+    "description": "Unpredictable. Statistics are meaningless. Anything is possible.",
+    "background_templates": [
+      "Nobody from {state} quite knows what to make of {name}. They have done things that shouldn't work, survived things that should have killed them, and defied prediction at every turn.",
+      "{name} arrived from {state} without a training score anyone could agree on. The judges argued for three days. No consensus was reached. They are simply {name}.",
+      "From {state}, {name} is the tribute that no one planned for. Career tributes have studied strategy for years; none of their models account for someone like this."
+    ],
+    "attribute_modifiers": { "STR": 0, "AGI": 0, "PER": 0, "INT": 0, "WIS": 0, "CHA": 0, "CON": 0 },
+    "alliance_modifier": 0,
+    "starting_item_weights": { "knife": 1, "rope": 1, "bread": 1, "water_bottle": 1, "flint": 1 },
+    "is_wildcard": true
+  }
+]

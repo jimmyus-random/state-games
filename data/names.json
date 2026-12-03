@@ -1,0 +1,57 @@
+{
+  "new_england": {
+    "male": ["Ezra", "Caleb", "Silas", "Josiah", "Eli", "Amos", "Nathaniel", "Seth", "Lemuel", "Abraham", "Solomon", "Hiram", "Cornelius", "Elias", "Thaddeus", "Gideon", "Obadiah", "Barnabas"],
+    "female": ["Abigail", "Prudence", "Mercy", "Patience", "Priscilla", "Lydia", "Ruth", "Deborah", "Eunice", "Phoebe", "Tabitha", "Harriet", "Lucinda", "Temperance", "Charity", "Grace", "Hepzibah", "Mehitable"],
+    "surnames": ["Whitfield", "Aldrich", "Prescott", "Thatcher", "Winthrop", "Brewster", "Bradford", "Saltonstall", "Endicott", "Mather", "Putnam", "Hale", "Revere", "Emerson", "Hawthorne", "Thoreau", "Alcott", "Alden"]
+  },
+  "appalachian": {
+    "male": ["Clem", "Harlan", "Delbert", "Virgil", "Floyd", "Earl", "Herschel", "Elbert", "Lester", "Roscoe", "Orville", "Alvin", "Clyde", "Merle", "Leroy", "Grover", "Jasper", "Dewey"],
+    "female": ["Opal", "Ruby", "Pearl", "Goldie", "Verna", "Myrtle", "Beulah", "Bessie", "Nora", "Cora", "Lottie", "Dora", "Hattie", "Mabel", "Effie", "Reba", "Alma", "Lorena"],
+    "surnames": ["Combs", "Tackett", "Napier", "Meade", "Parsons", "Bledsoe", "Mullins", "Craft", "Slone", "Cornett", "Stamper", "Holbrook", "Prater", "Sizemore", "Patrick", "Ratliff", "Addington", "Breeding"]
+  },
+  "southern": {
+    "male": ["Beauregard", "Rhett", "Braxton", "Leighton", "Montgomery", "Clayton", "Langston", "Jefferson", "Preston", "Shelton", "Colton", "Blaine", "Dalton", "Truett", "Talmadge", "Boone", "Stanton", "Pemberton"],
+    "female": ["Scarlett", "Magnolia", "Georgia", "Savannah", "Tallulah", "Annabelle", "Coralee", "Daphne", "Vivienne", "Cornelia", "Emmeline", "Florabelle", "Josephine", "Celestine", "Eulalie", "Clementine", "Louella", "Cordelia"],
+    "surnames": ["Beauchamp", "Whitfield", "Shelby", "Hampton", "Forsythe", "Claiborne", "Pemberton", "Stanton", "Ashworth", "Montague", "Calloway", "Whitmore", "Beaufort", "Carrington", "Ashby", "Whitley", "Beaumont", "Ramsey"]
+  },
+  "cajun": {
+    "male": ["Etienne", "Thibaut", "Gaston", "Anatole", "Remi", "Gilles", "Ovide", "Clement", "Narcisse", "Alcide", "Theodore", "Armand", "Fidele", "Noel", "Alexis", "Julien", "Ambrose", "Leonce"],
+    "female": ["Celestine", "Adele", "Marguerite", "Violette", "Angelique", "Rosalie", "Odette", "Honorine", "Clemence", "Eulalie", "Therese", "Blanche", "Corinne", "Delphine", "Bernadette", "Germaine", "Louisette", "Felicite"],
+    "surnames": ["Fontenot", "Broussard", "Thibodaux", "Melancon", "Arceneaux", "Hebert", "Guidry", "Laborde", "Chiasson", "Prejean", "Bourgeois", "Trosclair", "Landry", "Gautreau", "Doucet", "Boudreaux", "Comeaux", "Mouton"]
+  },
+  "midwestern": {
+    "male": ["Vernon", "Glen", "Dale", "Wayne", "Curtis", "Lyle", "Merrill", "Roland", "Clarence", "Eldon", "Harvey", "Howard", "Wilbur", "Chester", "Marvin", "Glenn", "Lloyd", "Eugene"],
+    "female": ["Donna", "Sharon", "Carol", "Linda", "Barbara", "Dorothy", "Phyllis", "Lorraine", "Mildred", "Geraldine", "Maxine", "Velma", "Irene", "Agnes", "Gladys", "Esther", "Vivian", "Norma"],
+    "surnames": ["Fischer", "Schroeder", "Mueller", "Zimmermann", "Hoffmann", "Bauer", "Braun", "Gruber", "Meier", "Schmidt", "Weber", "Wagner", "Olson", "Anderson", "Peterson", "Nelson", "Larson", "Sorenson"]
+  },
+  "texan": {
+    "male": ["Buck", "Colt", "Wade", "Slade", "Travis", "Bowie", "Houston", "Ranger", "Maverick", "Clint", "Garrett", "Hank", "Wyatt", "Jesse", "Cole", "Dade", "Harley", "Tex"],
+    "female": ["Dixie", "Jolene", "Loretta", "Billie", "Luanne", "Daisy", "June", "Tammy", "Bobbie", "Shelby", "Jodi", "Rayanne", "Dusty", "Reba", "Trisha", "Bonnie", "Darlene", "Wanda"],
+    "surnames": ["McCoy", "Garrett", "Boone", "Houston", "Travis", "Bowie", "Wallace", "Crockett", "Hardeman", "Cooke", "Navarro", "Goliad", "Zavala", "Bonham", "Lamar", "Rusk", "Wharton", "Milam"]
+  },
+  "southwestern": {
+    "male": ["Diego", "Miguel", "Alejandro", "Rafael", "Rodrigo", "Mateo", "Emilio", "Pablo", "Ernesto", "Aurelio", "Prospero", "Valentin", "Faustino", "Cipriano", "Modesto", "Nazario", "Benicio", "Tranquilino"],
+    "female": ["Esperanza", "Concepcion", "Guadalupe", "Milagros", "Socorro", "Remedios", "Paz", "Amparo", "Dolores", "Pilar", "Encarnacion", "Asuncion", "Natividad", "Soledad", "Valentina", "Presentacion", "Iluminada", "Inmaculada"],
+    "surnames": ["Montoya", "Trujillo", "Sandoval", "Vigil", "Lucero", "Romero", "Chavez", "Ortega", "Archuleta", "Maestas", "Gallegos", "Padilla", "Torres", "Medina", "Dominguez", "Mirabal", "Jaramillo", "Velasquez"]
+  },
+  "hispanic": {
+    "male": ["Carlos", "Marco", "Angel", "Luis", "Eduardo", "Fernando", "Gabriel", "Roberto", "Ricardo", "Francisco", "Antonio", "Manuel", "Guillermo", "Santiago", "Leonardo", "Alfredo", "Hector", "Sergio"],
+    "female": ["Maria", "Ana", "Isabel", "Carmen", "Rosa", "Elena", "Lucia", "Sofia", "Gabriela", "Daniela", "Alejandra", "Fernanda", "Camila", "Valeria", "Paula", "Andrea", "Patricia", "Monica"],
+    "surnames": ["Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Perez", "Sanchez", "Ramirez", "Torres", "Flores", "Rivera", "Gomez", "Diaz", "Reyes", "Morales", "Cruz", "Vargas", "Castillo"]
+  },
+  "pacific": {
+    "male": ["Kai", "Lono", "Koa", "Makoa", "River", "Cedar", "Sterling", "Jasper", "Flynn", "Bodhi", "Reef", "Canyon", "Hawk", "Zephyr", "Atlas", "Orion", "Kenji", "Hiro"],
+    "female": ["Leilani", "Keala", "Malia", "Nani", "Willow", "Fern", "Rain", "Sierra", "Meadow", "Luna", "Aurora", "Skye", "Ivy", "Clover", "Sage", "Harbor", "Soleil", "Hana"],
+    "surnames": ["Nakamura", "Tanaka", "Yamamoto", "Wong", "Chen", "Kim", "Nguyen", "Chang", "Lau", "Fong", "Kwon", "Tran", "Singh", "Reyes", "Kahananui", "Akana", "Ferreira", "Santos"]
+  },
+  "nordic_scandinavian": {
+    "male": ["Lars", "Sven", "Erik", "Bjorn", "Klaus", "Gunnar", "Leif", "Ragnar", "Sigurd", "Olaf", "Halvard", "Haakon", "Thorvald", "Ivar", "Knut", "Dag", "Ragnvald", "Eirik"],
+    "female": ["Astrid", "Sigrid", "Helga", "Ingrid", "Freya", "Ragna", "Solveig", "Brynhild", "Gudrun", "Hilde", "Ragnhild", "Alfhild", "Thordis", "Vigdis", "Aud", "Svanhild", "Hallveig", "Borgny"],
+    "surnames": ["Andersen", "Olsen", "Larsen", "Hansen", "Pedersen", "Nielsen", "Eriksen", "Kristiansen", "Johansen", "Berg", "Dahl", "Haugen", "Strand", "Hagen", "Moe", "Lie", "Nygaard", "Thorsen"]
+  },
+  "mountain_west": {
+    "male": ["Caden", "Wyatt", "Colter", "Bridger", "Clint", "Buck", "Flint", "Slate", "Ridge", "Holt", "Dusty", "Stone", "Cliff", "Ranger", "Colt", "Brecken", "Teton", "Jed"],
+    "female": ["Sierra", "Montana", "Dakota", "Cheyenne", "Sage", "Willow", "Raven", "Wren", "Lark", "Dawn", "Meadow", "Autumn", "River", "Brook", "Holly", "Juniper", "Aspen", "Prairie"],
+    "surnames": ["Bridger", "Colter", "Carson", "Fitzpatrick", "Sublette", "Walker", "Stuart", "Ashley", "Becknell", "Stone", "Rockwell", "Whitmore", "Hardcastle", "Ridgeway", "Stonecipher", "Blackrock", "Ironwood", "Clearwater"]
+  }
+}
