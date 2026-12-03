@@ -41,7 +41,7 @@ export function renderTributeGrid(tributes, alliances) {
     card.innerHTML = `
       <img src="${tribute.faceUrl}" alt="${tribute.name}" class="tribute-face-setup" loading="lazy" />
       <div class="tribute-setup-info">
-        <div class="tribute-setup-name">${tribute.name}</div>
+        <input type="text" class="tribute-name-editor" data-id="${tribute.id}" value="${escapeAttr(tribute.name)}" aria-label="Tribute name" />
         <div class="tribute-setup-meta">${tribute.state_abbreviation} · ${capitalize(tribute.role)}</div>
         <div class="tribute-setup-gender">${capitalize(tribute.gender)}</div>
         <details class="tribute-background-details">
@@ -90,10 +90,11 @@ export function renderFallenAnnouncement(eulogies, cycle) {
   const container = document.getElementById('fallen-cards');
   container.innerHTML = '';
 
+  const nightLabel = cycle === 0 ? 'NIGHT AFTER THE CORNUCOPIA' : `NIGHT ${cycle}`;
   document.getElementById('fallen-title').textContent =
     eulogies.length === 0
-      ? `NIGHT ${cycle} — NO TRIBUTES FELL`
-      : `NIGHT ${cycle} — THE FALLEN`;
+      ? `${nightLabel} — NO TRIBUTES FELL`
+      : `${nightLabel} — THE FALLEN`;
 
   for (const { tribute, eulogy } of eulogies) {
     const card = document.createElement('div');
@@ -405,6 +406,10 @@ function getDayFlavor(cycle) {
     'Only the strongest remain.',
   ];
   return lines[Math.min(cycle - 1, lines.length - 1)];
+}
+
+function escapeAttr(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
 
 function capitalize(str) {

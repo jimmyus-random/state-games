@@ -49,8 +49,8 @@ function setupEventListeners() {
   document.getElementById('state-count').addEventListener('input', handleStateCountChange);
   document.getElementById('tributes-per-state').addEventListener('change', handleTributesChange);
 
-  // Live background editing
-  document.getElementById('tribute-grid').addEventListener('change', handleBackgroundEdit);
+  // Live name / background editing
+  document.getElementById('tribute-grid').addEventListener('change', handleTributeEdit);
 
   // Profile name input
   document.getElementById('profile-name-input').addEventListener('input', () => {
@@ -60,11 +60,9 @@ function setupEventListeners() {
 
 // ─── Game start ────────────────────────────────────────────────────────────────
 function startGame() {
-  // Collect any background edits
-  const bgEditors = document.querySelectorAll('.tribute-bg-editor');
-  for (const ed of bgEditors) {
-    const tribute = gameState.tributes.find(t => t.id === ed.dataset.id);
-    if (tribute) tribute.background = ed.value;
+  // Collect any name / background edits
+  for (const ed of document.querySelectorAll('.tribute-name-editor, .tribute-bg-editor')) {
+    handleTributeEdit({ target: ed });
   }
 
   document.getElementById('setup-screen').classList.add('hidden');
@@ -188,10 +186,24 @@ function regenerateRoster() {
   renderSidebar(gameState.tributes, gameState.alliances);
 }
 
-function handleBackgroundEdit(e) {
-  if (!e.target.classList.contains('tribute-bg-editor')) return;
-  const tribute = gameState.tributes.find(t => t.id === e.target.dataset.id);
-  if (tribute) tribute.background = e.target.value;
+function handleTributeEdit(e) {
+  const el = e.target;
+  const tribute = gameState.tributes.find(t => t.id === el.dataset.id);
+  if (!tribute) return;
+
+  if (el.classList.contains('tribute-bg-editor')) {
+    tribute.background = el.value;
+  } else if (el.classList.contains('tribute-name-editor')) {
+    const newName = el.value.trim().replace(/\s+/g, ' ');
+    if (!newName) { el.value = tribute.name; return; } // reject blank names
+    if (newName === tribute.name) return;
+    // Backgrounds are written with the name baked in — carry the rename through
+    tribute.background = tribute.background.split(tribute.name).join(newName);
+    const bgEditor = document.querySelector(`.tribute-bg-editor[data-id="${tribute.id}"]`);
+    if (bgEditor) bgEditor.value = tribute.background;
+    tribute.name = newName;
+    el.value = newName;
+  }
 }
 
 // ─── Profile handlers ───────────────────────────────────────────────────────────
@@ -216,6 +228,7 @@ function handleExportProfile() {
 
 async function handleImportProfile(e) {
   const file = e.target.files[0];
+  e.target.value = ''; // allow re-importing the same file
   if (!file) return;
   try {
     const profile = await importProfile(file);

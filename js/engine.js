@@ -3,6 +3,7 @@
 import { getFaceUrl } from './faces.js';
 import { generateName, generateGender } from './names.js';
 import {
+  createAlliance,
   checkAllianceFormation,
   tickAllianceStability,
   dissolveAlliance,
@@ -23,11 +24,35 @@ export async function loadEngineData(data) {
   itemsData = data.items;
   rolesData = data.roles;
   statesData = data.states;
+  for (const evt of [...eventsCorDay, ...eventsNight]) tagSustenance(evt);
+}
+
+// Mark events whose outcomes can feed (provides_food) or water (provides_water)
+// the tribute — used to steer hungry/thirsty tributes toward them.
+function tagSustenance(evt) {
+  const foodItems = new Set(itemsData.filter(i => i.type === 'food').map(i => i.id));
+  const waterItems = new Set(itemsData.filter(i => i.type === 'water').map(i => i.id));
+  evt.provides_food = false;
+  evt.provides_water = false;
+  for (const outcome of Object.values(evt.outcomes)) {
+    for (const fx of [outcome.A_effects, outcome.B_effects]) {
+      if (!fx) continue;
+      const items = [fx.add_item, fx.add_item_2].filter(Boolean);
+      if (fx.hunger_restore > 0 || items.some(i => i === 'random_food' || foodItems.has(i))) evt.provides_food = true;
+      if (fx.thirst_restore > 0 || items.some(i => waterItems.has(i))) evt.provides_water = true;
+    }
+  }
 }
 
 // ─── Initialization ────────────────────────────────────────────────────────────
 export function initGame(profile) {
   const settings = profile.settings;
+
+  // Saved profiles carry their roster — restore it rather than regenerating
+  if (Array.isArray(profile.tributes) && profile.tributes.length > 0) {
+    return buildState(profile.tributes.map(restoreTribute), settings);
+  }
+
   const selectedStates = selectRandomStates(settings.state_count);
   const tributes = [];
 
@@ -82,6 +107,10 @@ export function initGame(profile) {
     }
   }
 
+  return buildState(tributes, settings);
+}
+
+function buildState(tributes, settings) {
   return {
     tributes,
     alliances: [],
@@ -93,6 +122,26 @@ export function initGame(profile) {
     all_events: [],
     winner: null,
     settings
+  };
+}
+
+// Fresh copy of a saved tribute with all in-game state reset
+function restoreTribute(saved) {
+  const attributes = { ...saved.attributes };
+  return {
+    ...saved,
+    id: `t_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+    attributes,
+    effective_attributes: computeEffectiveAttributes({ attributes, statuses: [], hunger: 0, thirst: 0 }),
+    hunger: 0,
+    thirst: 0,
+    inventory: (saved.inventory || []).map(i => ({ ...i, stats: { ...i.stats } })),
+    statuses: [],
+    alliance_id: null,
+    alive: true,
+    kills: 0,
+    cycle_died: null,
+    cause_of_death: null
   };
 }
 
@@ -166,7 +215,7 @@ export function computeEffectiveAttributes(tribute) {
 // ─── Phase runners ─────────────────────────────────────────────────────────────
 export function runCornucopia(state) {
   const events = runPhase(state, 'cornucopia');
-  updateHungerThirst(state);
+  events.push(...updateHungerThirst(state, 'cornucopia'));
   updateStatuses(state);
   updateDramaWeight(state);
   const deaths = events.flatMap(e => e.deaths);
@@ -179,6 +228,7 @@ export function runCornucopia(state) {
   const newAlliances = checkAllianceFormation(state.tributes, state.alliances, state.settings, state.cycle);
   state.alliances.push(...newAlliances);
 
+  checkWinner(state);
   return { events, deaths, newState: state };
 }
 
@@ -186,7 +236,7 @@ export function runDayPhase(state) {
   state.cycle++;
   state.deaths_this_cycle = []; // cornucopia deaths shown via runCornucopia's own return value
   const events = runPhase(state, 'day');
-  updateHungerThirst(state);
+  events.push(...updateHungerThirst(state, 'day'));
   updateStatuses(state);
   updateDramaWeight(state);
 
@@ -195,6 +245,7 @@ export function runDayPhase(state) {
 
   const breakups = tickAllianceStability(state.alliances, state.tributes, state.cycle, state.dramaWeight);
   for (const id of breakups) dissolveAlliance(id, state.tributes, state.alliances);
+  events.push(...breakFinalAlliance(state, 'day'));
 
   const deaths = events.flatMap(e => e.deaths);
   state.deaths_this_cycle.push(...deaths);
@@ -208,12 +259,13 @@ export function runDayPhase(state) {
 
 export function runNightPhase(state) {
   const events = runPhase(state, 'night');
-  updateHungerThirst(state);
+  events.push(...updateHungerThirst(state, 'night'));
   updateStatuses(state);
   updateDramaWeight(state);
 
   const breakups = tickAllianceStability(state.alliances, state.tributes, state.cycle, state.dramaWeight);
   for (const id of breakups) dissolveAlliance(id, state.tributes, state.alliances);
+  events.push(...breakFinalAlliance(state, 'night'));
 
   const deaths = events.flatMap(e => e.deaths);
   state.deaths_this_cycle.push(...deaths);
@@ -248,6 +300,8 @@ function runPhase(state, phase) {
   const processed = new Set();
 
   for (const tribute of aliveTributes) {
+    // A sole survivor ends the Games — no further events this phase
+    if (state.tributes.filter(t => t.alive).length <= 1) break;
     if (processed.has(tribute.id)) continue;
     if (!tribute.alive) continue;
 
@@ -307,8 +361,20 @@ function calculateWeight(evt, tribute, state) {
   const w = evt.weight_base *
     Math.pow(state.dramaWeight, evt.drama_multiplier || 0) *
     (1 + (tribute.hunger / 100) * (evt.hunger_weight || 0)) *
-    (1 + (tribute.thirst / 100) * (evt.thirst_weight || 0));
+    (1 + (tribute.thirst / 100) * (evt.thirst_weight || 0)) *
+    needBoost(evt, tribute);
   return Math.max(0.001, w);
+}
+
+// Desperation: past 40 hunger/thirst, events that provide food/water become
+// sharply more likely (up to 1 + NEED_BOOST_MAX at 100).
+const NEED_BOOST_MAX = 6;
+function needBoost(evt, tribute) {
+  const need = v => Math.max(0, (v - 40) / 60);
+  let boost = 1;
+  if (evt.provides_food) boost *= 1 + NEED_BOOST_MAX * need(tribute.hunger);
+  if (evt.provides_water) boost *= 1 + NEED_BOOST_MAX * need(tribute.thirst);
+  return boost;
 }
 
 function checkConditions(evt, tributeA, tributeB, state) {
@@ -372,8 +438,10 @@ function resolveEvent(evt, tributeA, tributeB, state) {
     case 'combat': {
       // Check escape first
       if (evt.outcomes.escape) {
-        const escapeRoll = tributeB.effective_attributes.AGI + Math.floor(Math.random() * 20) + 1;
-        if (escapeRoll >= 12) { outcomeKey = 'escape'; break; }
+        // Escaping gets harder as the Games build toward their end (12 → 20)
+        const escapeDC = 12 + Math.round((state.dramaWeight - 1) * 2);
+        const escapeRoll = tributeB.effective_attributes.AGI + d(20);
+        if (escapeRoll >= escapeDC) { outcomeKey = 'escape'; break; }
       }
       const attackerKey = evt.attacker || 'A';
       const attacker = attackerKey === 'A' ? tributeA : tributeB;
@@ -428,6 +496,11 @@ function resolveEvent(evt, tributeA, tributeB, state) {
   // Apply B effects
   if (outcome.B_effects && tributeB) {
     applyEffects(tributeB, outcome.B_effects, deaths, items_changed, tributeA, tributeB, state);
+  }
+
+  // Event-driven alliance formation (e.g. "alliance_form": true in A_effects)
+  if (tributeB && (outcome.A_effects?.alliance_form || outcome.B_effects?.alliance_form)) {
+    formAllianceFromEvent(tributeA, tributeB, state);
   }
 
   return {
@@ -498,10 +571,7 @@ function applyEffects(tribute, effects, deaths, items_changed, tributeA, tribute
     tribute.statuses = tribute.statuses.filter(s => !statuses.includes(s));
   }
 
-  if (effects.alliance_form && tributeB) {
-    // Formation is handled by the caller — mark it
-    effects._alliance_form_requested = true;
-  }
+  // effects.alliance_form is handled in resolveEvent once both sides' effects are applied
   if (effects.alliance_break) {
     if (tribute.alliance_id) {
       dissolveAlliance(tribute.alliance_id, state.tributes, state.alliances);
@@ -558,27 +628,135 @@ function removeItem(tribute, itemIdOrRandom, items_changed) {
   }
 }
 
+function formAllianceFromEvent(tributeA, tributeB, state) {
+  if (!tributeA.alive || !tributeB.alive) return;
+  if (sameAlliance(tributeA, tributeB)) return;
+  const maxSize = state.settings.max_alliance_size;
+
+  if (!tributeA.alliance_id && !tributeB.alliance_id) {
+    const alliance = createAlliance([tributeA.id, tributeB.id]);
+    alliance.formed_cycle = state.cycle;
+    state.alliances.push(alliance);
+    tributeA.alliance_id = alliance.id;
+    tributeB.alliance_id = alliance.id;
+    return;
+  }
+
+  // One side already allied: the other joins if there's room
+  const [member, joiner] = tributeA.alliance_id ? [tributeA, tributeB] : [tributeB, tributeA];
+  if (joiner.alliance_id) return; // both in different alliances — leave as is
+  const alliance = state.alliances.find(a => a.id === member.alliance_id);
+  if (alliance && alliance.members.length < maxSize) {
+    alliance.members.push(joiner.id);
+    joiner.alliance_id = alliance.id;
+  }
+}
+
 // ─── Hunger / Thirst ───────────────────────────────────────────────────────────
-function updateHungerThirst(state) {
-  for (const tribute of state.tributes) {
-    if (!tribute.alive) continue;
+// Runs after the phase's events, so food/water found this phase counts.
+// Returns narrated death events. Deaths are checked in random order and stop
+// once one tribute remains, so starvation can never wipe out the whole field.
+const NATURAL_DEATH_TEXT = {
+  starvation: [
+    '{A} has gone too long without food. They lie down to rest and never get up.',
+    'Hunger finally wins. {A} collapses and does not rise again.',
+  ],
+  dehydration: [
+    '{A} staggers in search of water that isn\'t there, then falls and stays down.',
+    'Without water, {A}\'s body gives out. They die quietly, alone.',
+  ],
+};
+
+function updateHungerThirst(state, phase) {
+  const alive = state.tributes.filter(t => t.alive);
+  for (const tribute of alive) {
     const conFactor = Math.max(0.3, 1 - tribute.effective_attributes.CON / 40);
     tribute.hunger = Math.min(100, tribute.hunger + state.settings.hunger_rate * conFactor);
     tribute.thirst = Math.min(100, tribute.thirst + state.settings.thirst_rate * conFactor);
-
-    // Death check at extreme values
-    if (tribute.hunger >= 95 || tribute.thirst >= 95) {
-      const deathRoll = d(20) + tribute.effective_attributes.CON;
-      if (deathRoll < 15) {
-        tribute.alive = false;
-        tribute.cycle_died = state.cycle;
-        tribute.cause_of_death = tribute.hunger >= 95
-          ? 'starvation'
-          : 'dehydration';
-        state.deaths_this_cycle.push(tribute.id);
-      }
-    }
   }
+
+  for (const tribute of alive) consumeSupplies(tribute);
+
+  const events = [];
+  const critical = shuffle(alive.filter(t => t.hunger >= 95 || t.thirst >= 95));
+  for (const tribute of critical) {
+    if (state.tributes.filter(t => t.alive).length <= 1) break;
+    const deathRoll = d(20) + tribute.effective_attributes.CON;
+    if (deathRoll >= 15) continue;
+
+    const cause = tribute.hunger >= 95 ? 'starvation' : 'dehydration';
+    tribute.alive = false;
+    tribute.cycle_died = state.cycle;
+    tribute.cause_of_death = cause;
+    if (tribute.alliance_id) {
+      const alliance = state.alliances.find(a => a.id === tribute.alliance_id);
+      if (alliance) alliance.members = alliance.members.filter(id => id !== tribute.id);
+      tribute.alliance_id = null;
+    }
+
+    const lines = NATURAL_DEATH_TEXT[cause];
+    events.push({
+      id: `${cause}_${tribute.id}_${state.cycle}`,
+      event_id: cause,
+      phase,
+      category: 'environmental',
+      text: lines[Math.floor(Math.random() * lines.length)]
+        .replace(/{A}/g, `${tribute.name} (${tribute.state_abbreviation})`),
+      tributes_involved: [tribute.id],
+      deaths: [tribute.id],
+      items_changed: [],
+      cycle: state.cycle
+    });
+  }
+  return events;
+}
+
+// Tributes eat/drink from their inventory once they get hungry/thirsty
+const CONSUME_THRESHOLD = 50;
+function consumeSupplies(tribute) {
+  const use = (type, stat) => {
+    const options = tribute.inventory.filter(i => i.type === type && i.stats?.[stat]);
+    if (options.length === 0) return;
+    // Smallest item that covers the need, else the biggest available
+    const need = tribute[stat === 'hunger_restore' ? 'hunger' : 'thirst'];
+    options.sort((a, b) => a.stats[stat] - b.stats[stat]);
+    const item = options.find(i => i.stats[stat] >= need - 10) || options[options.length - 1];
+    tribute.hunger = Math.max(0, tribute.hunger - (item.stats.hunger_restore || 0));
+    tribute.thirst = Math.max(0, tribute.thirst - (item.stats.thirst_restore || 0));
+    tribute.inventory.splice(tribute.inventory.indexOf(item), 1);
+  };
+  if (tribute.hunger >= CONSUME_THRESHOLD) use('food', 'hunger_restore');
+  if (tribute.thirst >= CONSUME_THRESHOLD) use('water', 'thirst_restore');
+  if (tribute.thirst >= CONSUME_THRESHOLD) use('food', 'thirst_restore'); // e.g. energy bar
+}
+
+// When every survivor is in one alliance, it has to end — only one can win
+function breakFinalAlliance(state, phase) {
+  const alive = state.tributes.filter(t => t.alive);
+  if (alive.length < 2 || !alive[0].alliance_id) return [];
+  if (!alive.every(t => t.alliance_id === alive[0].alliance_id)) return [];
+  dissolveAlliance(alive[0].alliance_id, state.tributes, state.alliances);
+  const labels = alive.map(t => `${t.name} (${t.state_abbreviation})`);
+  const names = labels.length === 2 ? labels.join(' and ') : `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
+  return [{
+    id: `final_alliance_${state.cycle}_${phase}`,
+    event_id: 'final_alliance_break',
+    phase,
+    category: 'alliance',
+    text: `${names} are all that remain, and they all know only one of them goes home. The alliance is over.`,
+    tributes_involved: alive.map(t => t.id),
+    deaths: [],
+    items_changed: [],
+    cycle: state.cycle
+  }];
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
 
 function updateStatuses(state) {
@@ -625,9 +803,9 @@ function checkWinner(state) {
 
 // ─── Eulogy ────────────────────────────────────────────────────────────────────
 const eulogyTemplates = [
-  "{name} of {state} came to these games as a {role}. {bg_line} In the end, they fell on day {cycle} — {cause}.",
-  "From {state}, {name} entered the arena as a {role}. {bg_line} The games claimed them on day {cycle}, {cause}.",
-  "{name}, tribute from {state}. A {role} to the last. {bg_line} They were lost on day {cycle}, {cause}.",
+  "{name} of {state} came to these games as a {role}. {bg_line} In the end, they fell {when} — {cause}.",
+  "From {state}, {name} entered the arena as a {role}. {bg_line} The games claimed them {when}, {cause}.",
+  "{name}, tribute from {state}. A {role} to the last. {bg_line} They were lost {when}, {cause}.",
 ];
 
 function generateEulogy(tribute, cycle) {
@@ -639,7 +817,7 @@ function generateEulogy(tribute, cycle) {
     .replace('{state}', tribute.state)
     .replace('{role}', tribute.role_name || tribute.role)
     .replace('{bg_line}', bgLine.endsWith('.') ? bgLine : bgLine + '.')
-    .replace('{cycle}', tribute.cycle_died ?? cycle)
+    .replace('{when}', (tribute.cycle_died ?? cycle) === 0 ? 'at the Cornucopia' : `on day ${tribute.cycle_died ?? cycle}`)
     .replace('{cause}', tribute.cause_of_death || 'unknown causes');
 }
 

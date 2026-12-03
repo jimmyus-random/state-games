@@ -18,18 +18,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{A} moves through the dark on memory and instinct, following the faint glow of {B}'s dying fire. {B} wakes to find the fight already half over.",
-        "A_effects": { "thirst": 8, "kills": 1 },
+        "A_effects": { "thirst": 4, "kills": 1 },
         "B_effects": { "dead": true, "cause": "killed by {A} in a night raid" }
       },
       "B_wins": {
         "text": "{A} launches a night raid on {B}'s camp. {B} was not sleeping. The night belongs to the prepared.",
         "A_effects": { "dead": true, "cause": "killed by {B} when their night raid failed" },
-        "B_effects": { "thirst": 8, "kills": 1 }
+        "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
         "text": "{A} strikes in the dark but {B} rolls free and sprints into the night, leaving their pack behind. {A} searches the camp and takes what they find.",
-        "A_effects": { "add_item": "random_food", "thirst": 8 },
-        "B_effects": { "wound": true, "thirst": 12, "hunger": 10 }
+        "A_effects": { "add_item": "random_food", "thirst": 4 },
+        "B_effects": { "wound": true, "thirst": 6, "hunger": 5 }
       }
     }
   },
@@ -52,18 +52,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{A} hears {B} approaching in total darkness — the creak of a branch, one labored breath — and is already in position. The ambush is perfect. The night swallows everything.",
-        "A_effects": { "thirst": 8, "kills": 1 },
+        "A_effects": { "thirst": 4, "kills": 1 },
         "B_effects": { "dead": true, "cause": "walked into {A}'s ambush in the dark" }
       },
       "B_wins": {
         "text": "{A} sets an ambush in the dark, but {B} anticipated it. The counter-attack comes from the wrong angle, and {A} never adjusts in time.",
         "A_effects": { "dead": true, "cause": "killed by {B} in a failed night ambush" },
-        "B_effects": { "thirst": 8, "kills": 1 }
+        "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
         "text": "{A}'s ambush catches {B} off-guard but doesn't connect cleanly in the dark. {B} throws something, runs, and is gone before {A} can follow.",
-        "A_effects": { "thirst": 8, "hunger": 6 },
-        "B_effects": { "wound": true, "thirst": 10 }
+        "A_effects": { "thirst": 4, "hunger": 3 },
+        "B_effects": { "wound": true, "thirst": 5 }
       }
     }
   },
@@ -86,18 +86,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{B}'s campfire is visible for a quarter mile in the dark — a warm, fatal advertisement. {A} approaches from downwind and attacks before {B} can process what is happening.",
-        "A_effects": { "thirst": 8, "kills": 1 },
+        "A_effects": { "thirst": 4, "kills": 1 },
         "B_effects": { "dead": true, "cause": "killed by {A} whose campfire gave away their position" }
       },
       "B_wins": {
         "text": "{A} uses {B}'s campfire as a beacon. {B} is already watching the perimeter. The fire was bait.",
         "A_effects": { "dead": true, "cause": "killed by {B} who used their own fire as a trap" },
-        "B_effects": { "thirst": 8, "kills": 1 }
+        "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
         "text": "{A} closes on {B}'s campfire and strikes, but {B} kicks dirt over the coals and runs for the dark. {A} follows the wrong silhouette for ten minutes before giving up.",
-        "A_effects": { "thirst": 10, "hunger": 8 },
-        "B_effects": { "thirst": 10, "hunger": 8 }
+        "A_effects": { "thirst": 5, "hunger": 4 },
+        "B_effects": { "thirst": 5, "hunger": 4 }
       }
     }
   },
@@ -120,18 +120,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{A} wakes to find {B} standing over them, weapon raised. The reflex is faster than thought. {B} didn't account for that.",
-        "A_effects": { "thirst": 8, "kills": 1 },
+        "A_effects": { "thirst": 4, "kills": 1 },
         "B_effects": { "dead": true, "cause": "killed by {A} in the moment of a nearly successful assassination" }
       },
       "B_wins": {
         "text": "{A} wakes to find {B} standing over them. Sleep is not a fast enough defense.",
         "A_effects": { "dead": true, "cause": "killed by {B} in their sleep" },
-        "B_effects": { "thirst": 5, "kills": 1 }
+        "B_effects": { "thirst": 3, "kills": 1 }
       },
       "escape": {
         "text": "{A} wakes to {B} looming above them and rolls sideways just in time. The blow meant for their head glances their shoulder. {A} is on their feet and running before {B} can recover.",
-        "A_effects": { "wound": true, "thirst": 10 },
-        "B_effects": { "thirst": 8 }
+        "A_effects": { "wound": true, "thirst": 5 },
+        "B_effects": { "thirst": 4 }
       }
     }
   },
@@ -154,18 +154,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{A} and {B} stumble into each other in total darkness — both moving, both armed, both startled. The fight that follows is fast and ugly, decided by whoever recovered first. That was {A}.",
-        "A_effects": { "thirst": 10, "kills": 1 },
+        "A_effects": { "thirst": 5, "kills": 1 },
         "B_effects": { "dead": true, "cause": "killed by {A} in an unexpected nighttime collision" }
       },
       "B_wins": {
         "text": "{A} and {B} collide in the dark, neither expecting the other. In the scramble, {B} is faster on their feet.",
         "A_effects": { "dead": true, "cause": "killed by {B} in a nighttime collision" },
-        "B_effects": { "thirst": 10, "kills": 1 }
+        "B_effects": { "thirst": 5, "kills": 1 }
       },
       "escape": {
         "text": "{A} and {B} crash into each other in the dark. Both swing wildly. Both miss. By the time their eyes adjust, the other is already a sound in the trees.",
-        "A_effects": { "wound": true, "thirst": 10, "hunger": 8 },
-        "B_effects": { "wound": true, "thirst": 10, "hunger": 8 }
+        "A_effects": { "wound": true, "thirst": 5, "hunger": 4 },
+        "B_effects": { "wound": true, "thirst": 5, "hunger": 4 }
       }
     }
   },
@@ -188,18 +188,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{A} moves through the dark like a part of it — slow, deliberate, using every shadow. By the time {B} is aware of them, {A} is already close enough that it doesn't matter.",
-        "A_effects": { "thirst": 8, "kills": 1 },
+        "A_effects": { "thirst": 4, "kills": 1 },
         "B_effects": { "dead": true, "cause": "killed by {A} in a shadow approach at night" }
       },
       "B_wins": {
         "text": "{A}'s shadow approach is flawless right up to the moment {B} hears the one sound they couldn't suppress. The night does not forgive small mistakes.",
         "A_effects": { "dead": true, "cause": "killed by {B} when a stealth approach went wrong" },
-        "B_effects": { "thirst": 8, "kills": 1 }
+        "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
         "text": "{A}'s shadow approach is nearly perfect. {B} hears it at the last instant — something not quite right — and breaks into a run. {A} follows a cold trail for a quarter mile before stopping.",
-        "A_effects": { "thirst": 10, "hunger": 8 },
-        "B_effects": { "thirst": 10, "hunger": 8 }
+        "A_effects": { "thirst": 5, "hunger": 4 },
+        "B_effects": { "thirst": 5, "hunger": 4 }
       }
     }
   },
@@ -222,18 +222,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{A} has been watching {B}'s silhouette from the shadows, waiting for the moon to clear the ridge. When it does, the shot is there. {A} takes it.",
-        "A_effects": { "thirst": 5, "kills": 1 },
+        "A_effects": { "thirst": 3, "kills": 1 },
         "B_effects": { "dead": true, "cause": "shot by {A} in the moonlight" }
       },
       "B_wins": {
         "text": "{A} lines up the shot as the moonlight shifts — perfect — but {B} moves at the wrong moment. The arrow passes wide, and now {B} knows exactly where {A} is.",
         "A_effects": { "dead": true, "cause": "killed by {B} after a missed moonlight shot" },
-        "B_effects": { "thirst": 8, "kills": 1 }
+        "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
         "text": "{A}'s arrow grazes {B}'s arm as the moon emerges. {B} hears the bow and runs — not away from the arrow, but toward {A}'s position. {A} retreats rather than reload.",
-        "A_effects": { "thirst": 8, "hunger": 5 },
-        "B_effects": { "wound": true, "thirst": 10 }
+        "A_effects": { "thirst": 4, "hunger": 3 },
+        "B_effects": { "wound": true, "thirst": 5 }
       }
     }
   },
@@ -255,13 +255,13 @@
     "outcomes": {
       "success": {
         "text": "{A} set the trap at dusk along the only trail through this part of the arena. At midnight, the wire sings. {A} moves toward the sound in the dark.",
-        "A_effects": { "thirst": 5, "kills": 1 },
+        "A_effects": { "thirst": 3, "kills": 1 },
         "B_effects": { "dead": true, "cause": "caught in {A}'s trap in the night" }
       },
       "fail": {
         "text": "{A}'s night trap springs, but the trigger was faulty in the cold. When {A} reaches the site, they find bent wire and blood but no tribute. {B} escaped. They won't forget.",
-        "A_effects": { "hunger": 5, "thirst": 5 },
-        "B_effects": { "wound": true, "thirst": 8 }
+        "A_effects": { "hunger": 3, "thirst": 3 },
+        "B_effects": { "wound": true, "thirst": 4 }
       }
     }
   },
@@ -284,18 +284,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{A} hears it — a dry, suppressed cough in the dark, repeated twice. {A} triangulates and moves without sound. {B} never knew they'd been heard.",
-        "A_effects": { "thirst": 8, "kills": 1 },
+        "A_effects": { "thirst": 4, "kills": 1 },
         "B_effects": { "dead": true, "cause": "found by {A} who tracked the sound of their cough" }
       },
       "B_wins": {
         "text": "{A} follows the sound of coughing through the dark. It leads them directly into {B}'s prepared position. The cough was deliberate.",
         "A_effects": { "dead": true, "cause": "lured by {B} with a false trail of sound" },
-        "B_effects": { "thirst": 8, "kills": 1 }
+        "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
         "text": "{A} closes on the sound in the dark. {B} hears the approach at the last second and bolts, leaving nothing behind but warmth where they were sitting.",
-        "A_effects": { "thirst": 10, "hunger": 8 },
-        "B_effects": { "thirst": 10, "hunger": 6 }
+        "A_effects": { "thirst": 5, "hunger": 4 },
+        "B_effects": { "thirst": 5, "hunger": 3 }
       }
     }
   },
@@ -319,18 +319,18 @@
     "outcomes": {
       "A_wins": {
         "text": "{A} has circled {B}'s camp three times tonight, timing the patrols, learning the patterns. On the fourth pass, everything is exactly right. {A} moves in.",
-        "A_effects": { "thirst": 8, "kills": 1 },
+        "A_effects": { "thirst": 4, "kills": 1 },
         "B_effects": { "dead": true, "cause": "killed by {A} after a carefully planned night assault" }
       },
       "B_wins": {
         "text": "{A} circles the camp three times with cold precision. {B} has been watching them circle since the second pass. The trap closes on the wrong tribute.",
         "A_effects": { "dead": true, "cause": "killed by {B} who spotted their patient night surveillance" },
-        "B_effects": { "thirst": 8, "kills": 1 }
+        "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
         "text": "{A} finally commits after the third circle, but {B} is already moving — not toward them, but away. The night gives {B} enough of a head start to disappear.",
-        "A_effects": { "thirst": 12, "hunger": 10 },
-        "B_effects": { "thirst": 10, "hunger": 8 }
+        "A_effects": { "thirst": 6, "hunger": 5 },
+        "B_effects": { "thirst": 5, "hunger": 4 }
       }
     }
   },
@@ -352,7 +352,7 @@
       },
       "fail": {
         "text": "{A} follows the sound of water for an hour in the dark and finds nothing. The arena plays tricks with sound at night. They return to camp empty and more thirsty than when they left.",
-        "A_effects": { "thirst": 8, "hunger": 5 }
+        "A_effects": { "thirst": 4, "hunger": 3 }
       }
     }
   },
@@ -370,11 +370,11 @@
     "outcomes": {
       "success": {
         "text": "{A} locates a sleeping tribute's camp and moves through it without waking them — taking food, a water container, and backing silently into the dark. The tribute will wake hungry and confused.",
-        "A_effects": { "add_item": "random_food", "add_item_2": "water_bottle", "thirst": 5 }
+        "A_effects": { "add_item": "random_food", "add_item_2": "water_bottle", "thirst": 3 }
       },
       "fail": {
         "text": "{A} attempts to raid a camp in the dark and kicks something in the process. The tribute wakes. {A} runs without taking anything, heart hammering.",
-        "A_effects": { "thirst": 10, "hunger": 8 }
+        "A_effects": { "thirst": 5, "hunger": 4 }
       }
     }
   },
@@ -396,7 +396,7 @@
       },
       "fail": {
         "text": "{A} sets snares in the dark and returns at dawn to find them all empty or sprung and clean. The game knows this arena better than the tributes do.",
-        "A_effects": { "hunger": 3, "thirst": 5 }
+        "A_effects": { "hunger": 2, "thirst": 3 }
       }
     }
   },
@@ -432,7 +432,7 @@
     "outcomes": {
       "success": {
         "text": "{A} wakes to find their pack has been visited in the night — the food stores lighter, something missing. The footprints are small and go in every direction. They tighten the pack and do not sleep again.",
-        "A_effects": { "remove_item": "random_food", "hunger": 5 }
+        "A_effects": { "remove_item": "random_food", "hunger": 3 }
       }
     }
   },
@@ -472,7 +472,7 @@
       },
       "fail": {
         "text": "{A} attempts to forage in the dark by starlight and cannot tell the edible from the poisonous. They bring nothing back. That was the right choice.",
-        "A_effects": { "hunger": 3 }
+        "A_effects": { "hunger": 2 }
       }
     }
   },
@@ -508,7 +508,7 @@
     "outcomes": {
       "success": {
         "text": "{A} lies still, eyes closed, while every face they have seen since the gong circles through the dark behind them. Sleep comes in fits and pieces. By morning they are more tired than the night before.",
-        "A_effects": { "hunger": 5, "thirst": 5 }
+        "A_effects": { "hunger": 3, "thirst": 3 }
       }
     }
   },
@@ -526,7 +526,7 @@
     "outcomes": {
       "success": {
         "text": "{A} keeps watch through the entire night — unable to trust the dark enough to close their eyes. By dawn they are exhausted and sharp, which is better than rested and dead.",
-        "A_effects": { "hunger": 8, "thirst": 10, "PER_change": 1, "AGI_change": -1 }
+        "A_effects": { "hunger": 4, "thirst": 5, "PER_change": 1, "AGI_change": -1 }
       }
     }
   },
@@ -544,7 +544,7 @@
     "outcomes": {
       "success": {
         "text": "{A} wakes to the distant sound of a cannon booming across the arena. They lie still and count. One shot. They start calculating the remaining tributes in the dark — running through faces, running through odds.",
-        "A_effects": { "hunger": 3, "thirst": 3 }
+        "A_effects": { "hunger": 2, "thirst": 2 }
       }
     }
   },
@@ -562,11 +562,11 @@
     "outcomes": {
       "success": {
         "text": "{A} wakes to the sound of their shelter shifting — the main support giving way in the night. They roll out before it comes down. They are unhurt, unsheltered, and very awake.",
-        "A_effects": { "status_remove": "Sheltered", "thirst": 5, "hunger": 5 }
+        "A_effects": { "status_remove": "Sheltered", "thirst": 3, "hunger": 3 }
       },
       "fail": {
         "text": "{A}'s shelter collapses inward in the night. It takes a moment to register through sleep, and in that moment something catches them. They dig themselves out bruised, everything aching.",
-        "A_effects": { "wound": true, "status_remove": "Sheltered", "thirst": 8, "hunger": 8 }
+        "A_effects": { "wound": true, "status_remove": "Sheltered", "thirst": 4, "hunger": 4 }
       }
     }
   },
@@ -584,11 +584,11 @@
     "outcomes": {
       "success": {
         "text": "{A} lights a small fire for warmth despite the exposure risk. They keep it low and contained. No one comes. They sleep in intervals, one eye always toward the perimeter.",
-        "A_effects": { "heal_wound": true, "hunger": 5, "thirst": 5 }
+        "A_effects": { "heal_wound": true, "hunger": 3, "thirst": 3 }
       },
       "fail": {
         "text": "{A}'s fire for warmth lights up their position in the dark like a signal. {A} hears footsteps before dawn and douses it, retreating into the trees. They spend the rest of the night cold.",
-        "A_effects": { "hunger": 8, "thirst": 8, "status_add": "Exposed" }
+        "A_effects": { "hunger": 4, "thirst": 4, "status_add": "Exposed" }
       }
     }
   },
@@ -606,7 +606,7 @@
     "outcomes": {
       "success": {
         "text": "{A} finds a hollow log wide enough to crawl into and does exactly that — pulling leaves across the opening until the dark is complete. They sleep the sleep of the hidden.",
-        "A_effects": { "status_add": "Sheltered", "hunger": 3, "thirst": 3 }
+        "A_effects": { "status_add": "Sheltered", "hunger": 2, "thirst": 2 }
       }
     }
   },
@@ -624,7 +624,7 @@
     "outcomes": {
       "success": {
         "text": "{A} wakes at some dark hour burning — the ground they slept on was wet, or they picked up something from the water, or the arena is just reminding them of its patience. The fever is mild. It is still a fever.",
-        "A_effects": { "wound": true, "hunger": 10, "thirst": 15 }
+        "A_effects": { "wound": true, "hunger": 5, "thirst": 8 }
       }
     }
   },
@@ -642,7 +642,7 @@
     "outcomes": {
       "success": {
         "text": "{A} drifts through the night half-conscious, pulled back from sleep every few minutes by the hollow ache in their stomach. They dream of food. They wake hungry. They were never not hungry.",
-        "A_effects": { "hunger": 8, "thirst": 5 }
+        "A_effects": { "hunger": 4, "thirst": 3 }
       }
     }
   },
@@ -660,11 +660,11 @@
     "outcomes": {
       "success": {
         "text": "{A} loses their footing on a dark slope when they get up to check the perimeter. They catch themselves on a root — muddy, embarrassed, unhurt.",
-        "A_effects": { "hunger": 3, "thirst": 3 }
+        "A_effects": { "hunger": 2, "thirst": 2 }
       },
       "fail": {
         "text": "{A} steps off a ledge they couldn't see in the dark and tumbles fifteen feet down an embankment. They lie at the bottom for a long time before they can move again.",
-        "A_effects": { "wound": true, "hunger": 8, "thirst": 8 }
+        "A_effects": { "wound": true, "hunger": 4, "thirst": 4 }
       }
     }
   },
@@ -682,7 +682,7 @@
     "outcomes": {
       "success": {
         "text": "Rain comes in hard and kills {A}'s fire in the first minutes, leaving them in cold, complete dark. They pull their pack over their head and wait it out. The night is very long.",
-        "A_effects": { "hunger": 8, "thirst": -10 }
+        "A_effects": { "hunger": 4, "thirst": -10 }
       }
     }
   },
@@ -700,7 +700,7 @@
     "outcomes": {
       "success": {
         "text": "{A} wakes to the sound of rustling and finds a small creature already deep in their pack. They chase it off in the dark, but not before it makes off with something. The arena feeds everyone.",
-        "A_effects": { "remove_item": "random_food", "hunger": 5 }
+        "A_effects": { "remove_item": "random_food", "hunger": 3 }
       }
     }
   },
@@ -740,8 +740,8 @@
     "outcomes": {
       "success": {
         "text": "{A} and {B} work out a watch rotation without discussion — four hours on, four hours off. It is an imperfect rest and a sufficient defense. By morning, neither has been killed in their sleep. That counts for something.",
-        "A_effects": { "hunger": 5, "thirst": 5, "alliance_stability_change": 10 },
-        "B_effects": { "hunger": 5, "thirst": 5 }
+        "A_effects": { "hunger": 3, "thirst": 3, "alliance_stability_change": 10 },
+        "B_effects": { "hunger": 3, "thirst": 3 }
       }
     }
   },
@@ -917,7 +917,7 @@
       "escape": {
         "text": "{A} strikes at {B} in the dark. {B} survives — barely — and vanishes into the night. When dawn comes, the camp is split and {A} is alone with what they've done.",
         "A_effects": { "alliance_break": true },
-        "B_effects": { "wound": true, "alliance_break": true, "thirst": 10, "hunger": 8 }
+        "B_effects": { "wound": true, "alliance_break": true, "thirst": 5, "hunger": 4 }
       }
     }
   },
@@ -1029,11 +1029,11 @@
     "outcomes": {
       "success": {
         "text": "The temperature drops below freezing in the second hour of the night. {A} curls into themselves and finds the reserves — shivering through until the gray hour before dawn when it lifts. Cold. Intact.",
-        "A_effects": { "hunger": 15, "thirst": 10 }
+        "A_effects": { "hunger": 8, "thirst": 5 }
       },
       "fail": {
         "text": "The cold front that descends on {A}'s section of the arena is severe and sudden. By the time they find any shelter, their fingers have stopped working properly. The shaking doesn't stop until morning.",
-        "A_effects": { "wound": true, "hunger": 20, "thirst": 12 }
+        "A_effects": { "wound": true, "hunger": 10, "thirst": 6 }
       }
     }
   },
@@ -1051,11 +1051,11 @@
     "outcomes": {
       "success": {
         "text": "{A} wakes at some dark hour to cold water pooling beneath them. They grab their pack and scramble for higher ground by feel alone, cursing in the dark. By morning, their camp is a lake.",
-        "A_effects": { "hunger": 10, "thirst": -5, "status_remove": "Sheltered" }
+        "A_effects": { "hunger": 5, "thirst": -5, "status_remove": "Sheltered" }
       },
       "fail": {
         "text": "The flood comes in the deepest part of the night. {A} wakes too slowly, loses their footing in the current, and is battered against rocks before dragging themselves to the bank. They lose supplies. They lose time.",
-        "A_effects": { "wound": true, "remove_item": "random_item", "hunger": 12, "status_remove": "Sheltered" }
+        "A_effects": { "wound": true, "remove_item": "random_item", "hunger": 6, "status_remove": "Sheltered" }
       }
     }
   },
@@ -1073,11 +1073,11 @@
     "outcomes": {
       "success": {
         "text": "Nocturnal shapes circle {A}'s camp in the dark — close enough to hear breathing, careful enough to stay out of the firelight. {A} stands their ground, makes themselves loud, and eventually the shapes fade back into the trees.",
-        "A_effects": { "hunger": 8, "thirst": 10 }
+        "A_effects": { "hunger": 4, "thirst": 5 }
       },
       "fail": {
         "text": "The pack presses in too close and too fast. {A} drives most of them back, but one gets through. The bite is deep. {A} sees it off with fire and noise, but the wound will slow them.",
-        "A_effects": { "wound": true, "hunger": 12, "thirst": 15 }
+        "A_effects": { "wound": true, "hunger": 6, "thirst": 8 }
       }
     }
   },
@@ -1095,7 +1095,7 @@
     "outcomes": {
       "success": {
         "text": "In the deepest part of the night, a low rumble moves through the earth beneath {A} — the distant machinery of the gamemakers, testing something, adjusting something, reminding the remaining tributes who is really in control. {A} grips their weapon and waits for it to pass.",
-        "A_effects": { "hunger": 5, "thirst": 5 }
+        "A_effects": { "hunger": 3, "thirst": 3 }
       }
     }
   },
@@ -1113,11 +1113,11 @@
     "outcomes": {
       "success": {
         "text": "Lightning splits the sky above {A}'s camp in a midnight storm. The strike hits a tree twenty feet away with a sound like a cannon. {A} is already running. When they stop, they are unhurt and very awake.",
-        "A_effects": { "hunger": 8, "thirst": -5, "status_remove": "Sheltered" }
+        "A_effects": { "hunger": 4, "thirst": -5, "status_remove": "Sheltered" }
       },
       "fail": {
         "text": "Lightning strikes the tree directly above {A}'s shelter, sending a burning branch down through the roof. {A} digs themselves out of the wreckage. No broken bones. Something is definitely wrong with their shoulder.",
-        "A_effects": { "wound": true, "hunger": 10, "thirst": 8, "status_remove": "Sheltered" }
+        "A_effects": { "wound": true, "hunger": 5, "thirst": 4, "status_remove": "Sheltered" }
       }
     }
   },
@@ -1135,11 +1135,11 @@
     "outcomes": {
       "success": {
         "text": "{A} wakes disoriented in total darkness and begins moving before they realize they don't know which direction camp is. They stop, breathe, navigate by starlight, and find their way back after twenty minutes. All their supplies are still there.",
-        "A_effects": { "hunger": 5, "thirst": 8 }
+        "A_effects": { "hunger": 3, "thirst": 4 }
       },
       "fail": {
         "text": "{A} wanders far from camp in total darkness, every direction looking the same. By the time first light shows them where they are, they have been moving for two hours. Camp is behind them. Far behind them.",
-        "A_effects": { "hunger": 15, "thirst": 15, "status_remove": "Sheltered" }
+        "A_effects": { "hunger": 8, "thirst": 8, "status_remove": "Sheltered" }
       }
     }
   },
@@ -1157,11 +1157,11 @@
     "outcomes": {
       "success": {
         "text": "{A} wakes to something large and wrong moving at the edge of their camp — not a wolf, not a bear, not anything they have a name for. It seems to test the light. {A} burns everything flammable and screams at it until it retreats. They do not sleep again.",
-        "A_effects": { "hunger": 10, "thirst": 12, "remove_item": "flint" }
+        "A_effects": { "hunger": 5, "thirst": 6, "remove_item": "flint" }
       },
       "fail": {
         "text": "Whatever visited {A}'s camp in the night was fast and efficient. It moved through the supplies, took what it wanted, and left {A} with a wound they cannot explain and a pack that is lighter than it should be.",
-        "A_effects": { "wound": true, "remove_item": "random_item", "hunger": 12, "thirst": 15 }
+        "A_effects": { "wound": true, "remove_item": "random_item", "hunger": 6, "thirst": 8 }
       }
     }
   },
@@ -1179,11 +1179,11 @@
     "outcomes": {
       "success": {
         "text": "The temperature drops to something that shouldn't be survivable. {A} discovers something about themselves — a core that does not give. They burn through everything they have to get to morning, and they make it.",
-        "A_effects": { "hunger": 20, "thirst": 15, "CON_change": 1 }
+        "A_effects": { "hunger": 10, "thirst": 8, "CON_change": 1 }
       },
       "fail": {
         "text": "The cold is total and unforgiving. {A} burns through their last reserves of warmth and comes out the other side diminished — slower, colder, something taken from them that won't come back easily.",
-        "A_effects": { "wound": true, "hunger": 25, "thirst": 15, "STR_change": -1, "AGI_change": -1 }
+        "A_effects": { "wound": true, "hunger": 13, "thirst": 8, "STR_change": -1, "AGI_change": -1 }
       }
     }
   }
