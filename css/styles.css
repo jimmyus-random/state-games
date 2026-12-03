@@ -289,6 +289,26 @@ details[open].sidebar-inventory summary::before { content: '▾ '; }
   font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em;
   color: #6B7280; font-family: sans-serif; margin-bottom: 10px;
 }
+.winner-final {
+  width: 100%; max-width: 560px; margin-top: 24px;
+  border-top: 1px solid #374151; padding-top: 16px; text-align: left;
+}
+.winner-final-phase {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em;
+  color: #F59E0B; font-family: sans-serif; margin: 12px 0 6px;
+}
+.winner-final-event {
+  font-size: 0.85rem; color: #9CA3AF; line-height: 1.5;
+  padding: 6px 12px; margin-bottom: 6px;
+  border-left: 2px solid #374151; border-radius: 2px;
+}
+.winner-final-event.is-death { color: #FCA5A5; border-left-color: #EF4444; }
+.winner-final-event.is-winner { background: #111827; border-left-color: #F59E0B; color: #E5E7EB; }
+.winner-final-event.is-winner.is-death { color: #FCA5A5; }
+.winner-final-tag {
+  display: block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em;
+  color: #EF4444; font-family: sans-serif; font-weight: 700; margin-bottom: 2px;
+}
 .winner-notable {
   width: 100%; max-width: 560px; margin-top: 24px;
   border-top: 1px solid #374151; padding-top: 16px; text-align: left;

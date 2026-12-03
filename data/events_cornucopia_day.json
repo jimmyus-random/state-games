@@ -643,8 +643,7 @@
       },
       "fail": {
         "text": "{A} waits at the tree line for someone — anyone — but no one comes. They slip into the forest alone.",
-        "A_effects": { "thirst": 3, "hunger": 2 },
-        "B_effects": { "thirst": 3 }
+        "A_effects": { "thirst": 3, "hunger": 2 }
       }
     }
   },
@@ -1138,7 +1137,7 @@
         "B_effects": { "dead": true, "cause": "killed by {A} at the last water source" }
       },
       "B_wins": {
-        "text": "Two tributes, one last trickle of water. {B} gets there a step ahead and fights with the ferocity of someone who has nothing left to lose.",
+        "text": "Two tributes, one last trickle of water. {B} gets there a step ahead, and when {A} tries to force them aside, {B} fights with the ferocity of someone who has nothing left to lose. {A} does not get up.",
         "A_effects": { "dead": true, "cause": "killed by {B} at the last water source" },
         "B_effects": { "thirst_restore": 60, "kills": 1 }
       },
@@ -1721,7 +1720,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "The alliance gathers around {A}'s small fire. Someone produces food. Someone else produces water. For twenty minutes, the arena recedes. They eat together, quietly, like people.",
+        "text": "The alliance gathers around {A}'s small fire. {B} produces food. Someone else produces water. For twenty minutes, the arena recedes. They eat together, quietly, like people.",
         "A_effects": { "hunger_restore": 25, "thirst_restore": 15, "status_remove": "Hungry" },
         "B_effects": { "hunger_restore": 25, "thirst_restore": 15, "status_remove": "Hungry" }
       }

@@ -19,7 +19,7 @@ Read this file instead of re-parsing the codebase. Update it when architecture, 
 | `js/main.js` | Bootstrap (fetches all `data/*.json`), DOM event wiring, **phase state machine** (`currentPhase`), profile handlers. Owns the single `gameState`. |
 | `js/engine.js` | Core simulation. **No DOM access.** Tribute generation, event selection/resolution, effects, hunger/thirst, drama weight, winner check, eulogies. Mutates `state` in place and returns `{ events, deaths, newState }`. |
 | `js/alliances.js` | Alliance formation (probabilistic, per-phase), stability decay, dissolution, helpers (`sameAlliance`, `adjustAllianceStability`). |
-| `js/ui.js` | All rendering. Reads state only (no mutation). Setup grid, event log, history accordion, sidebar (status colors/icons, alliance + inventory `<details>`), fallen overlay, winner screen + "Spectator's Assessment". |
+| `js/ui.js` | All rendering. Reads state only (no mutation). Setup grid, event log, history accordion, sidebar (status colors/icons, alliance + inventory `<details>`), fallen overlay, winner screen ("How It Ended": all events from the final cycle, i.e. `e.cycle === state.cycle`, with the last death tagged "The Final Blow"; then up to 3 Notable Moments from earlier cycles; then a "Spectator's Assessment"). |
 | `js/gamemaster.js` | Settings defaults (`getDefaultSettings`) and "Gamemaster profiles": save/load/delete in `localStorage` key `state_games_profiles`, JSON export/import. |
 | `js/names.js` | Name generation by state's `culture` from `names.json`. |
 | `js/faces.js` | DiceBear avatar URL, seeded by tribute name. Currently uses `avataaars` / `avataaars-neutral` styles. |
@@ -107,4 +107,5 @@ No test suite. The engine is DOM-free, so you can run headless simulations with 
 ## Conventions
 
 - Keep `engine.js`/`alliances.js` DOM-free and `ui.js` mutation-free.
-- New content goes in `data/*.json`, not code. New event fields require matching logic in `checkConditions` / `applyEffects` / `resolveEvent`.
+- New content goes in `data/*.json`, not code.
+- Every outcome's `text` must name (`{A}`/`{B}`) each participant its effects touch, especially anyone who dies. Otherwise the ☠ in the log lands next to the wrong name. New event fields require matching logic in `checkConditions` / `applyEffects` / `resolveEvent`.

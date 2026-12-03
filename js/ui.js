@@ -20,6 +20,7 @@ export function renderSetupScreen(gameState, profiles) {
 
 function renderProfileList(profiles) {
   const select = document.getElementById('profile-select');
+  const selected = select.value; // rebuilding the options would otherwise reset to "New Profile"
   select.innerHTML = '<option value="">— New Profile —</option>';
   for (const p of profiles) {
     const opt = document.createElement('option');
@@ -27,6 +28,8 @@ function renderProfileList(profiles) {
     opt.textContent = p.name;
     select.appendChild(opt);
   }
+  // Keep the selection if that profile still exists (falls back to "New Profile" after a delete)
+  select.value = profiles.some(p => p.name === selected) ? selected : '';
 }
 
 export function renderTributeGrid(tributes, alliances) {
@@ -121,7 +124,10 @@ export function hideFallenAnnouncement() {
 export function showWinner(tribute, cycle, allEvents = [], allTributes = []) {
   collapseCurrentPhase();
 
-  const { notable, assessment } = buildWinnerSummary(tribute, allEvents, allTributes);
+  // The final cycle: every event from the last day/night (or the cornucopia)
+  const finalEvents = allEvents.filter(e => e.cycle === cycle);
+  const finalIds = new Set(finalEvents.map(e => e.id));
+  const { notable, assessment } = buildWinnerSummary(tribute, allEvents.filter(e => !finalIds.has(e.id)), allTributes);
 
   const notablHtml = notable.length > 0
     ? `<div class="winner-notable">
@@ -146,6 +152,7 @@ export function showWinner(tribute, cycle, allEvents = [], allTributes = []) {
         <span>${cycle} cycle${cycle !== 1 ? 's' : ''} survived</span>
         <span>${tribute.inventory.length} item${tribute.inventory.length !== 1 ? 's' : ''} remaining</span>
       </div>
+      ${renderFinalCycle(finalEvents, tribute)}
       ${notablHtml}
       <div class="winner-assessment">
         <div class="winner-section-label">Spectator's Assessment</div>
@@ -156,6 +163,33 @@ export function showWinner(tribute, cycle, allEvents = [], allTributes = []) {
   `;
   document.getElementById('btn-next-phase').textContent = 'Start a New Game';
   document.getElementById('btn-next-phase').dataset.action = 'restart';
+}
+
+function renderFinalCycle(events, winner) {
+  if (events.length === 0) return '';
+  const lastDeath = [...events].reverse().find(e => e.deaths && e.deaths.length > 0);
+
+  const groups = [];
+  for (const e of events) {
+    const label = eventPhaseLabel(e);
+    if (!groups.length || groups[groups.length - 1].label !== label) groups.push({ label, events: [] });
+    groups[groups.length - 1].events.push(e);
+  }
+
+  return `
+    <div class="winner-final">
+      <div class="winner-section-label">How It Ended</div>
+      ${groups.map(g => `
+        <div class="winner-final-phase">${g.label}</div>
+        ${g.events.map(e => {
+          const isDeath = e.deaths && e.deaths.length > 0;
+          const involvesWinner = e.tributes_involved && e.tributes_involved.includes(winner.id);
+          const cls = ['winner-final-event', isDeath ? 'is-death' : '', involvesWinner ? 'is-winner' : ''].join(' ');
+          const tag = e === lastDeath ? '<span class="winner-final-tag">The Final Blow</span>' : '';
+          return `<div class="${cls}">${tag}${e.text}${isDeath ? ' <span class="death-icon">☠</span>' : ''}</div>`;
+        }).join('')}
+      `).join('')}
+    </div>`;
 }
 
 function eventPhaseLabel(evt) {

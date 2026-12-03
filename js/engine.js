@@ -743,7 +743,7 @@ function breakFinalAlliance(state, phase) {
     event_id: 'final_alliance_break',
     phase,
     category: 'alliance',
-    text: `${names} are all that remain, and they all know only one of them goes home. The alliance is over.`,
+    text: `${names} are all that remain, and they ${alive.length === 2 ? 'both' : 'all'} know only one of them goes home. The alliance is over.`,
     tributes_involved: alive.map(t => t.id),
     deaths: [],
     items_changed: [],

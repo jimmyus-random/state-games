@@ -254,7 +254,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} set the trap at dusk along the only trail through this part of the arena. At midnight, the wire sings. {A} moves toward the sound in the dark.",
+        "text": "{A} set the trap at dusk along the only trail through this part of the arena. At midnight, the wire sings. {A} moves toward the sound in the dark and finds {B} caught fast. It is over quickly.",
         "A_effects": { "thirst": 3, "kills": 1 },
         "B_effects": { "dead": true, "cause": "caught in {A}'s trap in the night" }
       },
