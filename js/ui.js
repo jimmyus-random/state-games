@@ -67,7 +67,10 @@ export function renderCornucopiaIntro() {
 }
 
 export function renderCornucopiaPhase(events) {
-  setPhaseHeader('THE CORNUCOPIA', 'Everyone runs for the supplies. Not everyone makes it back out.');
+  const anyDeaths = events.some(e => e.deaths && e.deaths.length > 0);
+  setPhaseHeader('THE CORNUCOPIA', anyDeaths
+    ? 'Everyone runs for the supplies. Not everyone makes it back out.'
+    : 'Everyone runs for the supplies, and somehow everyone makes it back out.');
   appendEvents(events, 'cornucopia');
   document.getElementById('btn-next-phase').textContent = 'Advance to Day 1 →';
 }
