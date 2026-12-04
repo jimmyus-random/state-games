@@ -76,9 +76,9 @@ export function renderCornucopiaPhase(events) {
 }
 
 // ─── Day / Night ───────────────────────────────────────────────────────────────
-export function renderDayPhase(events, cycle) {
+export function renderDayPhase(events, cycle, arena) {
   collapseCurrentPhase();
-  setPhaseHeader(`DAY ${cycle}`, getDayFlavor(cycle));
+  setPhaseHeader(`DAY ${cycle}`, getDayFlavor(cycle, arena));
   clearEventLog();
   appendEvents(events, 'day');
   document.getElementById('btn-next-phase').textContent = `Advance to Night ${cycle} →`;
@@ -436,18 +436,28 @@ export function collapseCurrentPhase() {
 }
 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
-function getDayFlavor(cycle) {
-  const lines = [
-    'The sun comes up on the first full day.',
-    'Day two. Everyone is hungry now.',
-    'Day three. The easy supplies are gone.',
-    'The arena is getting quieter.',
-    'Fewer tributes now, and they all know it.',
-    'Everyone left has killed or been lucky.',
-    'There are only a few of them left.',
-    'Every day now could be the last one.',
-  ];
-  return lines[Math.min(cycle - 1, lines.length - 1)];
+// Subtitle for the start of a day, based on how the arena actually looks.
+// Each situation has a few lines that rotate by day, so back-to-back days differ.
+const DAY_LINES = {
+  lastTwo:  ['It\'s down to the last two.', 'Two of them left. Only one goes home.'],
+  few:      ['There are only a few of them left.', 'The arena feels empty now.', 'Almost nobody is left.'],
+  mostDead: ['Most of them are dead now.', 'The arena is a lot quieter than it was.', 'Fewer of them every morning.'],
+  halfway:  ['Half of them are gone.', 'The arena is getting quieter.'],
+  needy:    ['Most of them are hungry or thirsty now.', 'Food and water are getting hard to find.', 'Nobody has eaten well in days.'],
+  quiet:    ['Another day in the arena.', 'The sun comes up again.', 'The arena is quiet. For now.'],
+};
+
+function getDayFlavor(cycle, arena) {
+  const pick = lines => lines[cycle % lines.length];
+  if (!arena) return pick(DAY_LINES.quiet);
+  if (arena.alive <= 2) return pick(DAY_LINES.lastTwo);
+  if (arena.alive <= 4) return pick(DAY_LINES.few);
+  if (cycle === 1) return 'The sun comes up on the first full day.';
+  const needy = arena.needyShare >= 0.5;
+  if (arena.alive < arena.total / 2) return pick(needy ? [...DAY_LINES.mostDead, ...DAY_LINES.needy] : DAY_LINES.mostDead);
+  if (arena.alive <= arena.total / 2) return pick(DAY_LINES.halfway);
+  if (needy) return pick(DAY_LINES.needy);
+  return pick(DAY_LINES.quiet);
 }
 
 function escapeAttr(str) {

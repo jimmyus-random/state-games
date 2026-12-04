@@ -102,9 +102,10 @@ function handleNextPhase() {
     case 'cornucopia_announcement': {
       hideFallenAnnouncement();
       currentPhase = 'day';
+      const dayStart = arenaSnapshot(gameState);
       const result = runDayPhase(gameState);
       gameState = result.newState;
-      renderDayPhase(result.events, gameState.cycle);
+      renderDayPhase(result.events, gameState.cycle, dayStart);
       renderSidebar(gameState.tributes, gameState.alliances);
       checkEndCondition();
       break;
@@ -128,9 +129,10 @@ function handleNextPhase() {
     case 'announcement': {
       // Called from handleFallenContinue after overlay is hidden
       currentPhase = 'day';
+      const dayStart = arenaSnapshot(gameState);
       const result = runDayPhase(gameState);
       gameState = result.newState;
-      renderDayPhase(result.events, gameState.cycle);
+      renderDayPhase(result.events, gameState.cycle, dayStart);
       renderSidebar(gameState.tributes, gameState.alliances);
       checkEndCondition();
       break;
@@ -147,6 +149,13 @@ function handleFallenContinue() {
   // Hand off to the phase machine — 'announcement' and 'cornucopia_announcement'
   // both need to advance to day
   handleNextPhase();
+}
+
+// How the arena looks before a day's events run — drives the day subtitle
+function arenaSnapshot(state) {
+  const alive = state.tributes.filter(t => t.alive);
+  const needy = alive.filter(t => t.statuses.some(s => ['Hungry', 'Starving', 'Thirsty', 'Parched'].includes(s)));
+  return { alive: alive.length, total: state.tributes.length, needyShare: alive.length ? needy.length / alive.length : 0 };
 }
 
 function checkEndCondition() {
