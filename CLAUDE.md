@@ -75,8 +75,8 @@ Setup screen: state count slider (2–25), tributes per state (1–4); changing 
   "weight_base": 1.2, "drama_multiplier": 1.6, "hunger_weight": 0.3, "thirst_weight": 0.3,
   "conditions": {
     "A": { "alive": true, "min_STR": 10, "max_AGI": 12, "min_hunger": 40, "max_thirst": 60,
-           "has_item": "knife", "has_item_type": "weapon", "in_alliance": true },
-    "B": { /* same keys (no min/max_thirst for B) */ },
+           "has_item": "knife", "has_item_type": "weapon", "in_alliance": true, "min_items": 1 },
+    "B": { /* same keys (no min/max_thirst or min_items for B) */ },
     "relationship": "allied|not_allied|enemy_or_neutral|same_state",
     "min_cycle": 2
   },
@@ -93,7 +93,7 @@ Setup screen: state count slider (2–25), tributes per state (1–4); changing 
 
 **Writing style** (owner's choice): gritty, blunt young-adult voice. Present tense, short plain sentences, and the outcome always explicit (who died, who got hurt, who got what), usually 15 to 30 words. No aphorisms, coy hints, em dashes or purple prose. In two-tribute sentences, use names rather than subject/object pronouns, since both may be the same gender. Don't use terms or quotes from *The Hunger Games* (no "Gamemakers", "Capitol", "May the odds…"); the game's text must be original.
 
-**Effects keys**: `dead` + `cause` (supports `{A}`/`{B}`), `kills` (put on the killer), `hunger`/`thirst` (add), `hunger_restore`/`thirst_restore` (subtract), `wound`, `heal_wound`, `add_item`/`add_item_2` (item id or `random_weapon|random_food|random_tool|random_item`), `remove_item` (id or `random_food|random_item`), `status_add`/`status_add_2`/`status_remove` (string or array; e.g. `Sheltered`, `Hidden`), `alliance_break`, `alliance_stability_change`, `<STAT>_change`, `alliance_form` (A and B join one alliance; see Mechanics).
+**Effects keys**: `dead` + `cause` (supports `{A}`/`{B}`), `kills` (put on the killer), `hunger`/`thirst` (add), `hunger_restore`/`thirst_restore` (subtract), `wound`, `heal_wound`, `add_item`/`add_item_2` (item id or `random_weapon|random_food|random_tool|random_item`), `remove_item` (id or `random_food|random_item`), `status_add`/`status_add_2`/`status_remove` (string or array; e.g. `Sheltered`, `Hidden`), `alliance_break` (dissolves the whole alliance), `alliance_leave` (only this tribute leaves; dissolves if ≤1 member remains), `steal_item` (move a random item from the other participant to this one), `alliance_stability_change`, `<STAT>_change`, `alliance_form` (A and B join one alliance; see Mechanics).
 
 ## Known quirks / gotchas
 

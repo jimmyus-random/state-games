@@ -816,7 +816,9 @@
   },
   {
     "id": "night_alliance_gone",
-    "phase": ["night"],
+    "phase": [
+      "night"
+    ],
     "category": "alliance",
     "participants": 2,
     "resolution": "always",
@@ -825,16 +827,26 @@
     "hunger_weight": 0.3,
     "thirst_weight": 0.3,
     "conditions": {
-      "A": { "alive": true, "in_alliance": true },
-      "B": { "alive": true, "in_alliance": true },
+      "A": {
+        "alive": true,
+        "in_alliance": true,
+        "min_items": 1
+      },
+      "B": {
+        "alive": true,
+        "in_alliance": true
+      },
       "relationship": "allied",
       "min_cycle": 2
     },
     "outcomes": {
       "success": {
-        "text": "{A} wakes before dawn to find {B} sitting by the cold fire with {B_his} pack already on. {B} says {B_he} couldn't sleep. {A} doesn't believe it and watches {B} closely after that.",
-        "A_effects": { "alliance_stability_change": -50 },
-        "B_effects": {}
+        "text": "{A} wakes up to a cold fire and an empty spot where {B} was sleeping. {B}'s pack is gone. When {A} checks {A_his} own, something is missing too. {B} isn't coming back.",
+        "A_effects": {},
+        "B_effects": {
+          "alliance_leave": true,
+          "steal_item": true
+        }
       }
     }
   },

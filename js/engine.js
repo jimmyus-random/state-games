@@ -390,6 +390,7 @@ function checkConditions(evt, tributeA, tributeB, state) {
   if (condA.max_thirst !== undefined && tributeA.thirst > condA.max_thirst) return false;
   if (condA.has_item && !tributeA.inventory.some(i => i.id === condA.has_item)) return false;
   if (condA.has_item_type && !tributeA.inventory.some(i => i.type === condA.has_item_type)) return false;
+  if (condA.min_items !== undefined && tributeA.inventory.length < condA.min_items) return false;
   if (condA.in_alliance !== undefined) {
     const inAlliance = !!tributeA.alliance_id;
     if (inAlliance !== condA.in_alliance) return false;
@@ -567,6 +568,25 @@ function applyEffects(tribute, effects, deaths, items_changed, tributeA, tribute
   }
 
   // effects.alliance_form is handled in resolveEvent once both sides' effects are applied
+  // Take a random item from the other tribute in the event
+  if (effects.steal_item) {
+    const other = tribute === tributeA ? tributeB : tributeA;
+    if (other && other.inventory.length > 0) {
+      const [item] = other.inventory.splice(Math.floor(Math.random() * other.inventory.length), 1);
+      tribute.inventory.push(item);
+      items_changed.push({ tributeId: other.id, action: 'remove', item: item.id });
+      items_changed.push({ tributeId: tribute.id, action: 'add', item: item.id });
+    }
+  }
+  // Leave the alliance; it only dissolves if one member or fewer is left
+  if (effects.alliance_leave && tribute.alliance_id) {
+    const alliance = state.alliances.find(a => a.id === tribute.alliance_id);
+    tribute.alliance_id = null;
+    if (alliance) {
+      alliance.members = alliance.members.filter(id => id !== tribute.id);
+      if (alliance.members.length <= 1) dissolveAlliance(alliance.id, state.tributes, state.alliances);
+    }
+  }
   if (effects.alliance_break) {
     if (tribute.alliance_id) {
       dissolveAlliance(tribute.alliance_id, state.tributes, state.alliances);

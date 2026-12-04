@@ -1502,7 +1502,9 @@
   },
   {
     "id": "day_shelter_storm",
-    "phase": ["day"],
+    "phase": [
+      "day"
+    ],
     "category": "shelter",
     "participants": 1,
     "resolution": "attribute_check:CON:10",
@@ -1510,15 +1512,28 @@
     "drama_multiplier": 0.5,
     "hunger_weight": 0,
     "thirst_weight": 0,
-    "conditions": { "A": { "alive": true } },
+    "conditions": {
+      "A": {
+        "alive": true
+      }
+    },
     "outcomes": {
       "success": {
-        "text": "A storm hits with no warning. {A} jams {A_himself} into a hollow in the rocks and waits it out. {A_He} comes out soaked and shivering, but unhurt.",
-        "A_effects": { "hunger": 4, "thirst": -10 }
+        "text": "A storm hits with no warning. {A} finds a dry hollow under an overhang of rock and crawls in. {A_He} waits it out there, cold but dry, and decides to stay.",
+        "A_effects": {
+          "hunger": 4,
+          "thirst": -10,
+          "status_add": "Sheltered"
+        }
       },
       "fail": {
         "text": "The storm catches {A} with nowhere to hide. Freezing rain soaks through everything. When it ends, {A_he} can't stop shaking and {A_his} fingers won't work right.",
-        "A_effects": { "wound": true, "hunger": 6, "thirst": 3, "status_remove": "Sheltered" }
+        "A_effects": {
+          "wound": true,
+          "hunger": 6,
+          "thirst": 3,
+          "status_remove": "Sheltered"
+        }
       }
     }
   },
@@ -1934,7 +1949,9 @@
   },
   {
     "id": "day_env_cold_snap",
-    "phase": ["day"],
+    "phase": [
+      "day"
+    ],
     "category": "environmental",
     "participants": 1,
     "resolution": "attribute_check:CON:10",
@@ -1942,15 +1959,27 @@
     "drama_multiplier": 1.0,
     "hunger_weight": 0,
     "thirst_weight": 0,
-    "conditions": { "A": { "alive": true } },
+    "conditions": {
+      "A": {
+        "alive": true
+      }
+    },
     "outcomes": {
       "success": {
-        "text": "Within an hour, the temperature drops twenty degrees. {A} finds a sheltered spot, curls up tight, and keeps warm enough. {A_He} is cold and miserable, but okay.",
-        "A_effects": { "hunger": 6, "thirst": 4 }
+        "text": "Within an hour, the temperature drops twenty degrees. {A} finds a cave out of the wind, packs the entrance with branches, and curls up inside. {A_He} is cold, but {A_he} has shelter now.",
+        "A_effects": {
+          "hunger": 6,
+          "thirst": 4,
+          "status_add": "Sheltered"
+        }
       },
       "fail": {
         "text": "A sudden freeze hits and {A} has no shelter, no fire, and no extra clothes. {A_He} shivers all night. By morning {A_his} fingers are numb and {A_his} chest aches.",
-        "A_effects": { "wound": true, "hunger": 8, "thirst": 5 }
+        "A_effects": {
+          "wound": true,
+          "hunger": 8,
+          "thirst": 5
+        }
       }
     }
   },
