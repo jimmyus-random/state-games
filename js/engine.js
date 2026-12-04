@@ -96,7 +96,7 @@ export function initGame(profile) {
         effective_attributes: computeEffectiveAttributes({ attributes, statuses: [], hunger: 0, thirst: 0 }),
         hunger: 0,
         thirst: 0,
-        inventory: startingItems,
+        inventory: equipBestWeapon(startingItems),
         statuses: [],
         alliance_id: null,
         alliance_likelihood: allianceLikelihood,
@@ -136,7 +136,7 @@ function restoreTribute(saved) {
     effective_attributes: computeEffectiveAttributes({ attributes, statuses: [], hunger: 0, thirst: 0 }),
     hunger: 0,
     thirst: 0,
-    inventory: (saved.inventory || []).map(i => ({ ...i, stats: { ...i.stats } })),
+    inventory: equipBestWeapon((saved.inventory || []).map(i => ({ ...i, stats: { ...i.stats } }))),
     statuses: [],
     alliance_id: null,
     alive: true,
@@ -438,16 +438,16 @@ function resolveEvent(evt, tributeA, tributeB, state) {
       break;
 
     case 'combat': {
-      // Check escape first
-      if (evt.outcomes.escape) {
-        // Escaping gets harder as the Games build toward their end (12 → 20)
-        const escapeDC = 12 + Math.round((state.dramaWeight - 1) * 2);
-        const escapeRoll = tributeB.effective_attributes.AGI + d(20);
-        if (escapeRoll >= escapeDC) { outcomeKey = 'escape'; break; }
-      }
       const attackerKey = evt.attacker || 'A';
       const attacker = attackerKey === 'A' ? tributeA : tributeB;
       const defender = attackerKey === 'A' ? tributeB : tributeA;
+      // The defender tries to escape first
+      if (evt.outcomes.escape) {
+        // Escaping gets harder as the Games build toward their end (12 → 20)
+        const escapeDC = 12 + Math.round((state.dramaWeight - 1) * 2);
+        const escapeRoll = defender.effective_attributes.AGI + d(20);
+        if (escapeRoll >= escapeDC) { outcomeKey = 'escape'; break; }
+      }
       const attackRoll = attacker.effective_attributes.STR + getWeaponBonus(attacker) + d(10);
       const defenseRoll = defender.effective_attributes.CON + getArmorBonus(defender) + Math.floor(defender.effective_attributes.AGI / 2) + d(10);
       outcomeKey = attackRoll > defenseRoll
@@ -574,6 +574,7 @@ function applyEffects(tribute, effects, deaths, items_changed, tributeA, tribute
     if (other && other.inventory.length > 0) {
       const [item] = other.inventory.splice(Math.floor(Math.random() * other.inventory.length), 1);
       tribute.inventory.push(item);
+      equipBestWeapon(tribute.inventory);
       items_changed.push({ tributeId: other.id, action: 'remove', item: item.id });
       items_changed.push({ tributeId: tribute.id, action: 'add', item: item.id });
     }
@@ -624,6 +625,7 @@ function giveItem(tribute, itemIdOrRandom, items_changed) {
   }
   if (item) {
     tribute.inventory.push({ ...item });
+    equipBestWeapon(tribute.inventory);
     items_changed.push({ tributeId: tribute.id, action: 'add', item: item.id });
   }
 }
@@ -837,6 +839,20 @@ function generateEulogy(tribute, cycle) {
 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 function d(sides) { return Math.floor(Math.random() * sides) + 1; }
+
+// Move the strongest weapon to the front of the inventory so it's the one used in
+// fights and named by {X_weapon}. Ties keep the weapon already in front.
+function equipBestWeapon(inventory) {
+  const weapons = inventory.filter(i => i.type === 'weapon');
+  if (weapons.length < 2) return inventory;
+  const current = weapons[0];
+  const best = weapons.reduce((a, b) => (b.stats.attack_bonus || 0) > (a.stats.attack_bonus || 0) ? b : a);
+  if (best !== current) {
+    inventory.splice(inventory.indexOf(best), 1);
+    inventory.unshift(best);
+  }
+  return inventory;
+}
 
 function getWeaponBonus(tribute) {
   const weapon = tribute.inventory.find(i => i.type === 'weapon');
