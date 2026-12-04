@@ -12,7 +12,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} sprints for the outer ring of the cornucopia before the fighting closes in, snatching a supply pack and retreating to the tree line without looking back.",
+        "text": "{A} sprints to the outer ring of supplies before the fighting reaches it, grabs a bag of food, and runs straight for the trees.",
         "A_effects": { "add_item": "random_food", "thirst": 3, "hunger": 2 }
       }
     }
@@ -30,7 +30,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} dives low, seizes a knife from the edge of the pile, and breaks for the forest. No one chases them. Not yet.",
+        "text": "Staying low, {A} snatches a knife off the edge of the pile and breaks for the forest. Nobody follows {A_him}.",
         "A_effects": { "add_item": "knife", "thirst": 2 }
       }
     }
@@ -48,7 +48,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} spots the glint of metal and dives — a water canteen, sealed and full. They tuck it under their arm and vanish into the chaos.",
+        "text": "{A} spots a full canteen lying in the grass, scoops it up, and runs. {A_He} doesn't stop until the screaming is far behind {A_him}.",
         "A_effects": { "add_item": "water_bottle", "thirst": 2 }
       }
     }
@@ -66,7 +66,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} grabs a heavy pack without breaking stride, ducking beneath a thrown spear that passes close enough to feel. They don't stop running for ten minutes.",
+        "text": "A spear flies past {A}'s head as {A_he} grabs a heavy pack. Later, in the trees, {A_he} opens it and finds dried meat and a loaf of bread.",
         "A_effects": { "add_item": "dried_meat", "add_item_2": "bread", "thirst": 3, "hunger": 2 }
       }
     }
@@ -84,11 +84,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} spots a gleam of steel and snatches it before another tribute can close the distance. They are already running before they know what they have.",
+        "text": "{A} gets to a weapon one step ahead of another tribute, rips it free, and runs. {A_He} only checks what it is once {A_he}'s in the trees.",
         "A_effects": { "add_item": "random_weapon", "thirst": 3 }
       },
       "fail": {
-        "text": "{A} lunges for a weapon but another tribute reaches it first. They retreat empty-handed, grateful to still be breathing.",
+        "text": "{A} goes for a weapon, but someone else gets there first. {A_He} backs off with nothing and runs, shaking.",
         "A_effects": { "thirst": 3, "hunger": 2 }
       }
     }
@@ -106,7 +106,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} never looks at the cornucopia. Eyes fixed on the distant tree line, they run until the sounds of the bloodbath fade behind them. Alive. Empty-handed. Alive.",
+        "text": "When the gong sounds, {A} turns away from the cornucopia and runs for the forest. {A_He} has no supplies, but {A_he}'s alive.",
         "A_effects": { "thirst": 4, "hunger": 3 }
       }
     }
@@ -124,7 +124,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} counts the careers at the cornucopia in a single glance and makes the only logical choice. Survival is worth more than any weapon on that field.",
+        "text": "{A} sees the strongest tributes already at the cornucopia and decides it isn't worth it. {A_He} jumps off {A_his} plate and heads for the hills.",
         "A_effects": { "thirst": 3, "hunger": 2 }
       }
     }
@@ -142,7 +142,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} circles wide around the bloodbath, letting the careers sort themselves out. They note who takes what, filing it away. Knowledge is its own weapon.",
+        "text": "{A} keeps to the edge of the field and circles wide of the fighting. On the way, {A_he} watches who grabs which weapons and remembers it.",
         "A_effects": { "thirst": 3, "hunger": 2, "PER_change": 1 }
       }
     }
@@ -160,7 +160,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "The gong sounds and {A} panics — pure animal terror — sprinting blindly away from the golden horn as the first cannon fires. They don't stop until their lungs give out.",
+        "text": "At the gong, {A} panics and runs blindly away from the horn. The first cannon fires behind {A_him}. {A_He} keeps going until {A_he} can't breathe.",
         "A_effects": { "thirst": 5, "hunger": 4 }
       }
     }
@@ -178,7 +178,7 @@
     "conditions": { "A": { "alive": true, "min_INT": 10 } },
     "outcomes": {
       "success": {
-        "text": "{A} retreats deliberately, memorizing faces and weapons as they go. They count exits, mark terrain features, note who is wounded. By the time they reach cover, they already have a plan.",
+        "text": "{A} backs away slowly, noting who has weapons, who is hurt, and which way the ground slopes. By the time {A_he} reaches cover, {A_he} has a plan.",
         "A_effects": { "thirst": 3, "hunger": 2, "PER_change": 1, "INT_change": 0 }
       }
     }
@@ -201,17 +201,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} and {B} both lunge for the same sword at the base of the cornucopia. {A} gets there a half-second faster. The fight that follows is brief and merciless.",
+        "text": "{A} and {B} dive for the same sword at the base of the cornucopia. {A} gets it first and swings before {B} can stand. {B} is dead in seconds.",
         "A_effects": { "add_item": "sword", "thirst": 4, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} at the cornucopia" }
+        "B_effects": { "dead": true, "cause": "killed by {A} in a fight over a sword at the cornucopia" }
       },
       "B_wins": {
-        "text": "{A} and {B} both dive for the sword at the cornucopia. {B} hits the ground first. The blade finds {A} before they can recover.",
-        "A_effects": { "dead": true, "cause": "killed by {B} at the cornucopia" },
+        "text": "{B} reaches the sword half a step ahead of {A}. {A} is still getting up when {B} swings. {A} dies in the grass.",
+        "A_effects": { "dead": true, "cause": "cut down by {B} in a fight over a sword at the cornucopia" },
         "B_effects": { "add_item": "sword", "thirst": 4, "hunger": 3, "kills": 1 }
       },
       "escape": {
-        "text": "{A} lunges for the sword but {B} catches them first. They break away wounded, leaving the weapon behind.",
+        "text": "{A} reaches for the sword, but {B} grabs it first and slashes {A} across the arm. {A} runs, bleeding, and leaves the sword with {B}.",
         "A_effects": { "wound": true, "thirst": 5, "hunger": 3 },
         "B_effects": { "add_item": "sword", "thirst": 4 }
       }
@@ -235,17 +235,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} tackles {B} from behind near the mouth of the cornucopia, sending them both sprawling. {A} recovers first. The cannon fires moments later.",
+        "text": "{A} tackles {B} from behind near the mouth of the horn. They hit the ground hard. {A} gets up first and doesn't let {B} get up. A cannon fires.",
         "A_effects": { "thirst": 4, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} in the opening bloodbath" }
+        "B_effects": { "dead": true, "cause": "tackled and killed by {A} in the opening bloodbath" }
       },
       "B_wins": {
-        "text": "{A} launches a tackle but {B} spins at the last second. The reversal is savage. {A} doesn't get up.",
-        "A_effects": { "dead": true, "cause": "killed by {B} in the opening bloodbath" },
+        "text": "{A} charges, but {B} turns at the last second and throws {A} down. {B} attacks with {B_his} {B_weapon} until {A} stops moving.",
+        "A_effects": { "dead": true, "cause": "killed by {B} after a failed tackle in the opening bloodbath" },
         "B_effects": { "thirst": 4, "hunger": 3, "kills": 1 }
       },
       "escape": {
-        "text": "{A} launches at {B} near the cornucopia but {B} sidesteps cleanly, sprinting into the chaos. {A} hits the ground alone.",
+        "text": "{A} dives at {B} and misses. {A} slams into the ground and gets hurt, while {B} sprints off into the crowd.",
         "A_effects": { "thirst": 4, "hunger": 3, "wound": true },
         "B_effects": { "thirst": 4 }
       }
@@ -269,17 +269,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "Before the gong has finished echoing, {A} nocks an arrow from the bow they snatched off the pile and fires across the field. {B} never saw it coming.",
+        "text": "The gong is still ringing when {A} fires an arrow across the field. It hits {B} in the chest. {B} drops and doesn't get up.",
         "A_effects": { "thirst": 3, "hunger": 2, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "shot by {A} at the cornucopia" }
+        "B_effects": { "dead": true, "cause": "shot with an arrow by {A} at the cornucopia" }
       },
       "B_wins": {
-        "text": "{A} fires but the shot goes wide. {B} closes the distance in seconds and {A} discovers that a bow is useless at arm's length.",
-        "A_effects": { "dead": true, "cause": "killed by {B} at the cornucopia" },
+        "text": "{A}'s arrow misses. {B} runs straight at {A} before {A} can draw another one and kills {A} with {B_his} {B_weapon}.",
+        "A_effects": { "dead": true, "cause": "killed by {B} at the cornucopia after missing a shot" },
         "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A}'s arrow grazes {B}'s shoulder but doesn't stop them. {B} vanishes into the stampede of fleeing tributes, bleeding but running.",
+        "text": "{A}'s arrow tears across {B}'s shoulder. {B} keeps running, bleeding, and disappears into the crowd of fleeing tributes.",
         "A_effects": { "thirst": 3 },
         "B_effects": { "wound": true, "thirst": 4 }
       }
@@ -303,17 +303,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{B} grabs a spear and hurls it at {A} without warning. {A} twists aside — it passes through the space where their chest was — and closes the distance before {B} can find another weapon.",
+        "text": "{B} grabs a spear from the pile and throws it at {A}. It misses by inches. {A} rushes {B} before {B} can find another weapon and kills {B}.",
         "A_effects": { "thirst": 4, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} after a failed spear throw" }
+        "B_effects": { "dead": true, "cause": "killed by {A} after missing with a spear" }
       },
       "B_wins": {
-        "text": "{B} grabs a spear from the pile and sends it in one fluid motion. The throw is perfect. {A} doesn't have time to react.",
-        "A_effects": { "dead": true, "cause": "killed by {B}'s spear at the cornucopia" },
+        "text": "{B} pulls a spear from the pile and throws it in one motion. It hits {A} square in the chest. {A} falls and doesn't get up.",
+        "A_effects": { "dead": true, "cause": "speared by {B} at the cornucopia" },
         "B_effects": { "thirst": 3, "kills": 1 }
       },
       "escape": {
-        "text": "{B}'s spear throw clips {A} but doesn't put them down. {A} keeps moving, hunched and bleeding, until the cornucopia is out of sight.",
+        "text": "{B}'s thrown spear slices into {A}'s side. {A} stays on {A_his} feet and limps away, holding the wound, until the cornucopia is out of sight.",
         "A_effects": { "wound": true, "thirst": 4 },
         "B_effects": { "thirst": 3 }
       }
@@ -337,17 +337,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} and {B} grab opposite ends of a heavy supply pack. The tug-of-war lasts only seconds before {A} uses it as a weapon instead. {B} goes down. {A} keeps the pack.",
+        "text": "{A} and {B} both grab the same big supply pack and pull. Then {A} lets go and attacks {B} with {A_his} {A_weapon}. {B} goes down for good, and {A} takes the pack.",
         "A_effects": { "add_item": "feast_pack", "thirst": 4, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} fighting over supplies at the cornucopia" }
+        "B_effects": { "dead": true, "cause": "killed by {A} in a fight over a supply pack" }
       },
       "B_wins": {
-        "text": "{A} and {B} fight over a pack in the chaos of the cornucopia. {B} brings a knee up and {A} doubles over, losing both the fight and their footing permanently.",
-        "A_effects": { "dead": true, "cause": "killed by {B} at the cornucopia" },
+        "text": "{A} and {B} fight over a pack at the cornucopia. {B} knees {A} in the stomach, knocks {A} flat, and keeps hitting until {A} is dead. {B} walks off with the pack.",
+        "A_effects": { "dead": true, "cause": "beaten to death by {B} in a fight over a supply pack" },
         "B_effects": { "add_item": "feast_pack", "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A} and {B} pull the pack in opposite directions. It tears open between them, scattering supplies across the platform. Both flee with handfuls of whatever they grabbed.",
+        "text": "{A} and {B} pull on the same pack until it rips open. Supplies spill everywhere. {A} runs with a loaf of bread, {B} with a bag of dried meat.",
         "A_effects": { "add_item": "bread", "thirst": 4, "hunger": 2 },
         "B_effects": { "add_item": "dried_meat", "thirst": 4 }
       }
@@ -371,17 +371,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} dashes straight for the center of the cornucopia — the best weapons, the best supplies. {B} has the same idea. They meet in the middle. Only {A} walks away.",
+        "text": "{A} runs straight into the mouth of the horn, where the best weapons are. {B} is right behind. {A} turns and kills {B}, then grabs a weapon from the pile.",
         "A_effects": { "add_item": "random_weapon", "thirst": 5, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} at the center of the cornucopia" }
+        "B_effects": { "dead": true, "cause": "killed by {A} inside the cornucopia" }
       },
       "B_wins": {
-        "text": "{A} and {B} converge on the richest section of the cornucopia simultaneously. The fight is brutal and fast. {B} proves the more ruthless.",
-        "A_effects": { "dead": true, "cause": "killed by {B} at the center of the cornucopia" },
+        "text": "{A} and {B} reach the middle of the cornucopia at the same time. The fight is short and ugly. {B} kills {A} and takes a weapon from the pile.",
+        "A_effects": { "dead": true, "cause": "killed by {B} inside the cornucopia" },
         "B_effects": { "add_item": "random_weapon", "thirst": 5, "kills": 1 }
       },
       "escape": {
-        "text": "{A} gets to the center but {B} is already there, armed. {A} grabs what they can and runs, earning a cut along the shoulder for their trouble.",
+        "text": "{A} reaches the center, but {B} is already there. {A} grabs some gear and runs, taking a deep cut across the shoulder on the way out.",
         "A_effects": { "wound": true, "add_item": "random_tool", "thirst": 5 },
         "B_effects": { "thirst": 4 }
       }
@@ -405,17 +405,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} grabs a knife from the outer ring and immediately drives it toward the nearest tribute — {B}. It is impulsive. It is effective.",
+        "text": "{A} grabs a knife from the outer ring and stabs the closest tribute, {B}, before thinking about it. {B} falls dead at {A}'s feet.",
         "A_effects": { "add_item": "knife", "thirst": 4, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} at the cornucopia" }
+        "B_effects": { "dead": true, "cause": "stabbed by {A} at the cornucopia" }
       },
       "B_wins": {
-        "text": "{A} grabs a knife and lunges at {B}, but {B} was already armed. The mistake costs {A} everything.",
+        "text": "{A} picks up a knife and lunges at {B}. {B} is ready, steps inside the swing, and kills {A} with {B_his} {B_weapon}.",
         "A_effects": { "dead": true, "cause": "killed by {B} at the cornucopia" },
         "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A} slashes at {B} with a cornucopia knife but {B} backs away into the chaos, taking only a shallow cut before disappearing into the crowd.",
+        "text": "{A} snatches up a knife and slashes at {B}. The blade cuts {B}'s arm, but {B} backs away into the crowd and is gone. {A} keeps the knife.",
         "A_effects": { "add_item": "knife", "thirst": 3 },
         "B_effects": { "wound": true, "thirst": 4 }
       }
@@ -439,17 +439,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{B} plants themselves between {A} and the weapon cache, refusing to yield an inch. {A} removes the obstacle.",
+        "text": "{B} stands in front of the weapon pile and won't move. {A} attacks with {A_his} {A_weapon} and doesn't stop until {B} is dead, then takes a weapon from the pile.",
         "A_effects": { "add_item": "random_weapon", "thirst": 4, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} while guarding the cornucopia" }
+        "B_effects": { "dead": true, "cause": "killed by {A} while guarding the weapons" }
       },
       "B_wins": {
-        "text": "{B} blocks {A}'s path to the weapons. {A} tries to push through anyway. It is the last decision they make at the cornucopia.",
-        "A_effects": { "dead": true, "cause": "killed by {B} at the cornucopia" },
+        "text": "{B} blocks the way to the weapons. {A} tries to shove past. {B} kills {A} right there, then takes a weapon from the pile.",
+        "A_effects": { "dead": true, "cause": "killed by {B} trying to reach the weapons" },
         "B_effects": { "add_item": "random_weapon", "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{B} blocks {A} from the weapon cache. After a brief, brutal exchange, {A} turns and runs. They are still alive. That is enough for now.",
+        "text": "{B} blocks {A} from the weapons. They trade a few hard hits, and {A} turns and runs, bleeding. {B} helps {B_himself} to a weapon.",
         "A_effects": { "wound": true, "thirst": 4 },
         "B_effects": { "add_item": "random_weapon", "thirst": 3 }
       }
@@ -473,17 +473,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "The opening cannon belongs to {B}. {A} stands over them in the ringing silence, blood on their hands, the games suddenly very real.",
+        "text": "The first cannon of the Games is for {B}. {A} stands over the body with blood on {A_his} hands. {A_He} can't stop staring.",
         "A_effects": { "thirst": 5, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} in the opening moments of the games" }
+        "B_effects": { "dead": true, "cause": "killed by {A}, the first death of the Games" }
       },
       "B_wins": {
-        "text": "{A} throws the first punch of the games. {B} answers it definitively. The first cannon fires and the games have truly begun.",
-        "A_effects": { "dead": true, "cause": "killed by {B} in the opening moments of the games" },
+        "text": "{A} swings first. {B} hits back with {B_his} {B_weapon}, again and again, until {A} goes still. The first cannon of the Games fires for {A}.",
+        "A_effects": { "dead": true, "cause": "killed by {B}, the first death of the Games" },
         "B_effects": { "thirst": 5, "hunger": 3, "kills": 1 }
       },
       "escape": {
-        "text": "{A} and {B} open the games with a clash that draws every eye. Neither wins — both scatter into the wilderness, bloodied and gasping.",
+        "text": "{A} and {B} crash into each other in the first fight of the Games. Both get hurt. Neither can finish it, so they split up and run, bloody and gasping.",
         "A_effects": { "wound": true, "thirst": 5, "hunger": 3 },
         "B_effects": { "wound": true, "thirst": 5, "hunger": 3 }
       }
@@ -507,17 +507,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{B} is retreating with an armful of supplies when {A} runs them down from behind. The pack is {A}'s now.",
+        "text": "{B} is running from the cornucopia with an armful of food when {A} catches up from behind. {A} kills {B} and takes the food.",
         "A_effects": { "add_item": "random_food", "thirst": 4, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} while retreating from the cornucopia" }
+        "B_effects": { "dead": true, "cause": "killed by {A} while running from the cornucopia" }
       },
       "B_wins": {
-        "text": "{A} chases {B} away from the cornucopia, expecting easy prey. {B} turns unexpectedly and {A} discovers they have made a fatal miscalculation.",
-        "A_effects": { "dead": true, "cause": "killed by {B} while pursuing them from the cornucopia" },
+        "text": "{A} chases {B} away from the cornucopia, thinking {B} is easy prey. {B} turns around and fights back with {B_his} {B_weapon}. {A} dies, and {B} keeps the food.",
+        "A_effects": { "dead": true, "cause": "killed by {B} while chasing {B} from the cornucopia" },
         "B_effects": { "add_item": "random_food", "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A} chases {B} from the cornucopia but {B} is too fast — they disappear into the brush, leaving only footprints and the echo of running steps.",
+        "text": "{A} chases {B} away from the cornucopia, but {B} is faster. {B} disappears into the brush, and {A} gives up, out of breath.",
         "A_effects": { "thirst": 5, "hunger": 4 },
         "B_effects": { "thirst": 4, "hunger": 3 }
       }
@@ -540,12 +540,12 @@
     },
     "outcomes": {
       "success": {
-        "text": "Across the chaos of the cornucopia, {A} and {B} make eye contact. Something passes between them — recognition, calculation, or simple desperation. They nod. They both run for the trees.",
+        "text": "In the middle of the chaos, {A} and {B} lock eyes. {A} nods toward the trees. {B} nods back, and the two of them run for cover together as allies.",
         "A_effects": { "thirst": 3, "alliance_form": true },
         "B_effects": { "thirst": 3 }
       },
       "fail": {
-        "text": "{A} looks toward {B} across the cornucopia platform. {B} looks away. The moment passes. They scatter in different directions.",
+        "text": "{A} catches {B}'s eye across the field and hesitates. {B} looks away and runs the other way. {A} goes alone.",
         "A_effects": { "thirst": 3 },
         "B_effects": { "thirst": 3 }
       }
@@ -568,7 +568,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} grabs {B}'s arm and yanks them out of the path of a career tribute charging through the chaos. {B} didn't even see it coming. They meet eyes for a half-second, then both run.",
+        "text": "A big tribute charges at {B} from the side. {A} grabs {B}'s arm and yanks {B} clear just in time. They run off together, and from then on they're a team.",
         "A_effects": { "thirst": 4, "alliance_form": true },
         "B_effects": { "thirst": 3 }
       }
@@ -591,7 +591,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} and {B} find themselves retreating in the same direction. Without a word, they fall into formation — {A} watching left, {B} watching right — covering each other's blind spots until they reach the safety of the tree line.",
+        "text": "{A} and {B} end up running the same direction. Without talking, {A} watches the left and {B} watches the right. By the time they reach the trees, they're allies.",
         "A_effects": { "thirst": 3, "hunger": 2, "alliance_form": true },
         "B_effects": { "thirst": 3, "hunger": 2 }
       }
@@ -614,7 +614,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "In the scramble at the cornucopia, {A} grabs a second weapon and locks eyes with {B} — unarmed, exposed. {A} tosses it across the gap. The debt is unspoken but understood.",
+        "text": "{A}, already armed, sees {B} standing empty-handed in the scramble. {A} picks up a knife and tosses it to {B}. {B} catches it, and the two of them run off together.",
         "A_effects": { "thirst": 3, "alliance_form": true },
         "B_effects": { "add_item": "knife", "thirst": 3 }
       }
@@ -637,12 +637,12 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} grabs a pack from the edge of the cornucopia and retreats to the tree line — then waits. When {B} emerges from the chaos, battered but alive, {A} is there. Something has already begun.",
+        "text": "{A} makes it to the tree line and waits instead of running. When {B} stumbles out of the fighting, beat up but alive, {A} waves {B} over. They leave together.",
         "A_effects": { "thirst": 3, "alliance_form": true },
         "B_effects": { "thirst": 3 }
       },
       "fail": {
-        "text": "{A} waits at the tree line for someone — anyone — but no one comes. They slip into the forest alone.",
+        "text": "{A} waits at the tree line, hoping {B} will make it out. {B} never comes. After a while, {A} gives up and heads into the forest alone.",
         "A_effects": { "thirst": 3, "hunger": 2 }
       }
     }
@@ -665,17 +665,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} has been following {B}'s trail for the better part of the morning — a bent branch here, a heel print there. The ambush is clean and final.",
+        "text": "{A} follows {B}'s trail all morning, a broken branch here, a boot print there. {A} catches up at a dry creek bed and kills {B} before {B} can turn around.",
         "A_effects": { "thirst": 5, "hunger": 4, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "tracked and killed by {A}" }
+        "B_effects": { "dead": true, "cause": "tracked down and killed by {A}" }
       },
       "B_wins": {
-        "text": "{A} tracked {B} all morning, but {B} knew. They doubled back and waited. The hunter became the prey.",
-        "A_effects": { "dead": true, "cause": "killed by {B} in a reversed ambush" },
+        "text": "{B} figures out someone is following and doubles back. When {A} comes around the bend, {B} is waiting with {B_his} {B_weapon}. {A} goes down and doesn't get up.",
+        "A_effects": { "dead": true, "cause": "ambushed by {B} after following {B}'s trail" },
         "B_effects": { "thirst": 4, "hunger": 3, "kills": 1 }
       },
       "escape": {
-        "text": "{A} closes on {B} after hours of tracking, but {B} spots them at the last moment and bolts. The chase lasts a full minute before {A} loses the trail.",
+        "text": "{A} tracks {B} for hours and finally gets close. {B} hears {A} coming at the last second and runs. {A} gives chase for a minute, then loses the trail.",
         "A_effects": { "thirst": 6, "hunger": 5 },
         "B_effects": { "thirst": 6, "hunger": 4 }
       }
@@ -698,12 +698,12 @@
     },
     "outcomes": {
       "success": {
-        "text": "{B} steps directly into the trap {A} set at dawn — wire snapping tight across the trail. {A} hears the sound and knows exactly what it means.",
+        "text": "{B} walks straight into the snare {A} set at dawn. The wire snaps tight around {B_his} leg. {A} hears the shout, walks over, and finishes {B} off.",
         "A_effects": { "thirst": 3, "kills": 1 },
         "B_effects": { "dead": true, "cause": "caught in a trap set by {A}" }
       },
       "fail": {
-        "text": "{B} almost steps into {A}'s trap — close enough to feel the wire graze their ankle. They stop, heart hammering, and very carefully step back. The trap is disarmed. {A}'s best-laid plan sits empty.",
+        "text": "{B} spots the wire of {A}'s trap an inch from {B_his} ankle and freezes. Heart pounding, {B} steps over it carefully and keeps going. {A}'s trap stays empty.",
         "A_effects": { "hunger": 3 },
         "B_effects": { "thirst": 3 }
       }
@@ -727,17 +727,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} spots {B} from the ridge above and chooses the moment carefully. The charge downhill carries brutal momentum. {B} never had the high ground.",
+        "text": "From the ridge, {A} spots {B} and waits for the right moment. Then {A} charges downhill with {A_his} {A_weapon}. {B} can't brace in time and dies at the bottom of the slope.",
         "A_effects": { "thirst": 4, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} from the high ground" }
+        "B_effects": { "dead": true, "cause": "killed by {A} in a charge down a ridge" }
       },
       "B_wins": {
-        "text": "{A} charges from the ridge but {B} stands their ground and uses the approaching momentum against them. The tables turn violently.",
-        "A_effects": { "dead": true, "cause": "killed by {B} after a failed charge" },
+        "text": "{A} charges down the ridge at {B}. {B} sidesteps, {A} stumbles, and {B} is on {A} before {A} can get up. {A} doesn't survive it.",
+        "A_effects": { "dead": true, "cause": "killed by {B} after a failed charge downhill" },
         "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A} charges downhill at {B}, but {B} dodges at the last second, letting the momentum carry {A} stumbling past. They both regroup, eyes locked, and {B} runs.",
+        "text": "{A} charges downhill at {B}. {B} dives out of the way and {A} goes tumbling past. By the time {A} is back on {A_his} feet, {B} is gone.",
         "A_effects": { "thirst": 5, "hunger": 4 },
         "B_effects": { "thirst": 4, "hunger": 3 }
       }
@@ -761,17 +761,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} draws from the cover of the tree line, holding the shot until {B} is completely still. The arrow finds its mark.",
+        "text": "At the edge of the trees, {A} holds the bow drawn and waits until {B} stops moving. One arrow. {B} falls and doesn't get up.",
         "A_effects": { "thirst": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "shot by {A} from the tree line" }
+        "B_effects": { "dead": true, "cause": "shot with an arrow by {A}" }
       },
       "B_wins": {
-        "text": "{A} fires from cover but {B} spots the movement and charges the tree line before {A} can nock a second arrow. The bow becomes a liability at close range.",
+        "text": "{A}'s first arrow misses. {B} sees where it came from and charges into the trees before {A} can nock another. {B} kills {A} up close with {B_his} {B_weapon}.",
         "A_effects": { "dead": true, "cause": "killed by {B} after a missed shot" },
         "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A}'s arrow hisses past {B}'s ear, close enough to feel. {B} sprints at an angle — a moving target — and disappears into the brush before {A} can fire again.",
+        "text": "An arrow from {A} slices across {B}'s arm. {B} runs in a zigzag, bleeding, and makes it into the brush before {A} can shoot again.",
         "A_effects": { "thirst": 3 },
         "B_effects": { "wound": true, "thirst": 4 }
       }
@@ -795,17 +795,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} arrives at the stream gasping with thirst — and finds {B} already there. Neither can afford to walk away. {B} doesn't make it out.",
+        "text": "Desperate for water, {A} reaches the stream and finds {B} already kneeling there. They fight in the shallows. {A} holds {B} under until {B} stops moving, then drinks.",
         "A_effects": { "thirst_restore": 50, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} at a water source" }
+        "B_effects": { "dead": true, "cause": "drowned by {A} at a stream" }
       },
       "B_wins": {
-        "text": "{A} and {B} meet at the only water source either has seen in days. The fight is fast and desperate. {B} drinks alone.",
-        "A_effects": { "dead": true, "cause": "killed by {B} at a water source" },
+        "text": "{A} and {B} reach the same stream at the same time, both half dead of thirst. The fight is fast and desperate. {B} kills {A}, then drinks.",
+        "A_effects": { "dead": true, "cause": "killed by {B} at a stream" },
         "B_effects": { "thirst_restore": 50, "kills": 1 }
       },
       "escape": {
-        "text": "{A} and {B} clash at the water's edge, neither willing to yield what they've both desperately needed. {B} backs off first, bleeding, and disappears upstream. {A} drinks.",
+        "text": "{A} and {B} fight at the water's edge, and both get cut. {B} backs off first and limps away upstream. {A} drops to {A_his} knees and drinks.",
         "A_effects": { "thirst_restore": 50, "wound": true },
         "B_effects": { "wound": true, "thirst": 3 }
       }
@@ -829,17 +829,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} finds {B} bent over a berry bush, hands full, completely absorbed. The ambush is effortless. {B} never drops the berries.",
+        "text": "{B} is picking berries, hands full, not watching. {A} attacks from behind with {A_his} {A_weapon}. {B} is dead in seconds, and {A} eats the berries.",
         "A_effects": { "hunger_restore": 25, "thirst": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} while foraging" }
+        "B_effects": { "dead": true, "cause": "killed by {A} while picking berries" }
       },
       "B_wins": {
-        "text": "{A} approaches {B} from behind while they forage. {B} hears the footstep. Just one — but it's enough.",
+        "text": "{A} creeps up on {B}, who is busy foraging. One snapped twig gives {A} away. {B} spins around and fights back hard, and {A} ends up dead in the bushes.",
         "A_effects": { "dead": true, "cause": "killed by {B} in a failed ambush" },
         "B_effects": { "thirst": 3, "kills": 1 }
       },
       "escape": {
-        "text": "{A} startles {B} mid-forage, but {B} throws what they have — a handful of berries, then a rock — buying enough time to run. {A} eats the berries.",
+        "text": "{A} surprises {B} at a berry bush. {B} throws a handful of berries in {A}'s face, then a rock, and runs. {A} picks the berries off the ground and eats them.",
         "A_effects": { "hunger_restore": 15, "thirst": 3 },
         "B_effects": { "thirst": 4, "hunger": 3 }
       }
@@ -863,17 +863,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} and {B} find the same buried supply cache — marked with a notched branch — at exactly the same moment. The fight that follows is brief and final. {A} takes the supplies.",
+        "text": "{A} and {B} reach the same buried cache at the same moment. The fight is short. {A} kills {B}, then digs out a water bottle and a bag of dried meat.",
         "A_effects": { "add_item": "dried_meat", "add_item_2": "water_bottle", "thirst": 4, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} fighting over a supply cache" }
+        "B_effects": { "dead": true, "cause": "killed by {A} over a supply cache" }
       },
       "B_wins": {
-        "text": "{A} and {B} converge on a supply cache from opposite sides. Neither yields. {B} proves the more desperate.",
-        "A_effects": { "dead": true, "cause": "killed by {B} fighting over a supply cache" },
+        "text": "{A} and {B} come at the supply cache from opposite sides. Neither backs down. {B} kills {A} and walks off with the dried meat and a water bottle.",
+        "A_effects": { "dead": true, "cause": "killed by {B} over a supply cache" },
         "B_effects": { "add_item": "dried_meat", "add_item_2": "water_bottle", "kills": 1 }
       },
       "escape": {
-        "text": "{A} and {B} clash over the cache. {A} takes a hit but grabs one item on the way out, staggering into the brush. {B} keeps the rest.",
+        "text": "{A} and {B} fight over a supply cache. {A} takes a hard hit, grabs a loaf of bread, and staggers off into the brush. {B} keeps the dried meat.",
         "A_effects": { "wound": true, "add_item": "bread", "thirst": 4 },
         "B_effects": { "add_item": "dried_meat", "thirst": 3 }
       }
@@ -898,17 +898,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} steps into the clearing and calls {B}'s name. No hiding, no traps, no running. An open challenge, answered. {A} wins the old-fashioned way.",
+        "text": "{A} walks into the clearing and shouts {B}'s name. {B} comes out to fight. No tricks, no running. {A} wins with {A_his} {A_weapon}, and {B} dies in the grass.",
         "A_effects": { "thirst": 5, "hunger": 4, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} in an open challenge" }
+        "B_effects": { "dead": true, "cause": "killed by {A} in a fight in the open" }
       },
       "B_wins": {
-        "text": "{A} issues an open challenge in a clearing. {B} accepts. {A}'s confidence was not matched by their ability.",
-        "A_effects": { "dead": true, "cause": "killed by {B} after issuing an open challenge" },
+        "text": "{A} stands in a clearing and calls {B} out. {B} answers. {A} was sure of winning, and {A} was wrong. {B} kills {A} in under a minute.",
+        "A_effects": { "dead": true, "cause": "killed by {B} after challenging {B} to a fight" },
         "B_effects": { "thirst": 5, "hunger": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A} calls {B} out in an open clearing. The fight is brutal and prolonged. Neither can finish it — {B} finally limps away, {A} too spent to pursue.",
+        "text": "{A} calls {B} out into a clearing, and they fight until neither can lift an arm. Both are bleeding. {B} finally limps off, and {A} is too tired to follow.",
         "A_effects": { "wound": true, "thirst": 8, "hunger": 6 },
         "B_effects": { "wound": true, "thirst": 8, "hunger": 6 }
       }
@@ -932,17 +932,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} waits for {B} to reach mid-crossing — thigh-deep, unsteady — before attacking. The current does half the work.",
+        "text": "{A} waits until {B} is halfway across the river, thigh-deep and wobbling. Then {A} wades in and attacks. {B} goes under and doesn't come back up.",
         "A_effects": { "thirst": 4, "kills": 1 },
         "B_effects": { "dead": true, "cause": "killed by {A} while crossing a river" }
       },
       "B_wins": {
-        "text": "{A} attacks {B} in the river, but the current is impartial. When {B} finally regains the bank, it is {A} swept downstream.",
-        "A_effects": { "dead": true, "cause": "drowned in a river crossing attack" },
+        "text": "{A} attacks {B} in the middle of the river and both go under. {B} drags {B_himself} onto the bank, coughing up water. {A} is swept downstream and drowns.",
+        "A_effects": { "dead": true, "cause": "drowned after attacking {B} in a river" },
         "B_effects": { "thirst_restore": 30, "kills": 1 }
       },
       "escape": {
-        "text": "{A} strikes at {B} mid-river, but the current pulls both off-balance. {B} lets the water take them downstream and comes up on the far bank, gasping. {A} loses them.",
+        "text": "{A} goes after {B} in the river, and both swallow water as the current knocks them down. {B} slams into a rock, then lets the river carry {B_him} away from {A}.",
         "A_effects": { "thirst_restore": 20, "hunger": 3 },
         "B_effects": { "wound": true, "thirst_restore": 20, "hunger": 4 }
       }
@@ -966,17 +966,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} reads the terrain like a map — the cliff to the north, the bog to the east — and maneuvers {B} into a pocket with no clean exit. The fight is on {A}'s terms.",
+        "text": "Step by step, {A} steers {B} toward the bog until {B} has a cliff on one side and mud on the other. Nowhere to go. {A} kills {B} right there.",
         "A_effects": { "thirst": 4, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} after being outmaneuvered" }
+        "B_effects": { "dead": true, "cause": "killed by {A} after being boxed in against a bog" }
       },
       "B_wins": {
-        "text": "{A} sets an elegant trap of terrain and footwork, but {B} sees through it at the last moment and turns the flanking maneuver into a counter-attack.",
-        "A_effects": { "dead": true, "cause": "killed by {B} when their flanking tactic failed" },
+        "text": "{A} tries to box {B} in against the cliffs. {B} sees it coming, cuts the other way, and gets behind {A}. {B} kills {A} with {B_his} {B_weapon}.",
+        "A_effects": { "dead": true, "cause": "killed by {B} when a flanking move went wrong" },
         "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A}'s flanking maneuver nearly works — {B} is pinned briefly — but they find a gap {A} hadn't accounted for and squeeze through. The arena is big enough to get lost in.",
+        "text": "{A} almost has {B} pinned between the rocks and the trees. {B} finds a gap {A} missed and squeezes through it. By the time {A} gets around, {B} is gone.",
         "A_effects": { "thirst": 5, "hunger": 4 },
         "B_effects": { "thirst": 5, "hunger": 3 }
       }
@@ -1000,17 +1000,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} finds {B}'s camp while they're away gathering firewood. {A} settles in and waits. When {B} returns, the welcome is not what they expected.",
+        "text": "{A} finds {B}'s camp empty and hides behind it to wait. When {B} comes back with an armful of firewood, {A} kills {B}, then takes {B_his} food.",
         "A_effects": { "add_item": "random_food", "kills": 1 },
-        "B_effects": { "dead": true, "cause": "killed by {A} in an ambush at their own camp" }
+        "B_effects": { "dead": true, "cause": "killed by {A} in an ambush at camp" }
       },
       "B_wins": {
-        "text": "{A} finds {B}'s camp and waits inside. {B} already knew someone was there. The ambusher becomes the ambushed.",
-        "A_effects": { "dead": true, "cause": "killed by {B} when their camp ambush failed" },
+        "text": "{A} hides in {B}'s camp, waiting for {B} to return. {B} notices the scuffed ground from a distance and comes in from behind. {A} dies in the camp {A} meant to rob.",
+        "A_effects": { "dead": true, "cause": "killed by {B} while lying in wait at {B}'s camp" },
         "B_effects": { "thirst": 3, "kills": 1 }
       },
       "escape": {
-        "text": "{A} raids {B}'s camp and takes what they can before {B} returns. {B} arrives to find {A} halfway out and they scuffle briefly before {A} vanishes into the trees, taking a food item.",
+        "text": "{A} is stuffing bread into a pack when {B} gets back to camp. They fight, and both get cut. {A} breaks free and runs into the trees with the bread.",
         "A_effects": { "add_item": "bread", "wound": true },
         "B_effects": { "wound": true, "hunger": 5 }
       }
@@ -1033,12 +1033,12 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} throws the net wide and it settles perfectly over {B}, the weighted edges pulling taut. {B} struggles. {A} does not hesitate.",
+        "text": "{A} throws the net and it lands right on {B}. The weighted edges pull tight. While {B} thrashes inside it, {A} kills {B}.",
         "A_effects": { "thirst": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "caught in {A}'s net and killed" }
+        "B_effects": { "dead": true, "cause": "tangled in {A}'s net and killed" }
       },
       "fail": {
-        "text": "{A} casts the net at {B}, but {B} ducks beneath it cleanly and closes the distance before {A} can re-arm. The net becomes a liability.",
+        "text": "{A} throws the net at {B}, but {B} ducks under it and closes in. {B} lands a few hard hits on {A} with {B_his} {B_weapon}, then leaves {A} hurt in the dirt.",
         "A_effects": { "wound": true, "thirst": 4 },
         "B_effects": { "thirst": 3 }
       }
@@ -1062,17 +1062,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} corners {B} against a sheer cliff face with nowhere left to run. {B} looks over their shoulder at the drop below, then back at {A}. There is no good option here.",
+        "text": "{A} backs {B} up to the edge of a cliff. {B} looks down at the drop, then at {A}. {A} lunges, and {B} goes over the edge.",
         "A_effects": { "thirst": 4, "hunger": 3, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "cornered by {A} with no escape" }
+        "B_effects": { "dead": true, "cause": "pushed off a cliff by {A}" }
       },
       "B_wins": {
-        "text": "{A} backs {B} against a cliff, certain of victory. {B} launches off the rock face — a desperate, scrambling counter-attack that {A} never saw coming.",
-        "A_effects": { "dead": true, "cause": "killed by {B} in a cliff-face reversal" },
+        "text": "{A} pins {B} against a rock face, sure it's finished. {B} shoves off the rock, slams into {A}, and gets on top. {B} kills {A} with {B_his} {B_weapon}.",
+        "A_effects": { "dead": true, "cause": "killed by {B} after cornering {B} at a cliff" },
         "B_effects": { "thirst": 4, "kills": 1 }
       },
       "escape": {
-        "text": "{A} corners {B} at the cliff's edge. {B} looks at {A}, looks at the drop, and jumps — landing in the canopy below, injured but free. {A} stares after them.",
+        "text": "{A} corners {B} at the edge of a cliff, so {B} jumps. {B} crashes through the treetops below, hurt but alive, and limps away while {A} stares down.",
         "A_effects": { "thirst": 4 },
         "B_effects": { "wound": true, "thirst": 5, "hunger": 4 }
       }
@@ -1097,17 +1097,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "{A} has been tracking {B} for a full cycle. This was never about supplies or strategy. This was personal. The reckoning finds {B} in a ravine, alone.",
+        "text": "{A} has been hunting {B} for a full day, and it isn't about supplies. It's personal. {A} finds {B} alone in a ravine and kills {B} with {A_his} {A_weapon}.",
         "A_effects": { "thirst": 5, "hunger": 4, "kills": 1 },
-        "B_effects": { "dead": true, "cause": "hunted down by {A}" }
+        "B_effects": { "dead": true, "cause": "hunted down and killed by {A}" }
       },
       "B_wins": {
-        "text": "{A} tracked {B} out of pure hatred. {B} had one day to prepare. Hatred is not a strategy.",
-        "A_effects": { "dead": true, "cause": "killed by {B} in a revenge hunt that backfired" },
+        "text": "{A} spends a whole day hunting {B}, angry and careless. {B} hears {A} coming long before {A} arrives, and is ready. {A} dies fast.",
+        "A_effects": { "dead": true, "cause": "killed by {B} while hunting {B} for revenge" },
         "B_effects": { "thirst": 5, "kills": 1 }
       },
       "escape": {
-        "text": "{A} finally catches {B} but the fight is brutal — both are exhausted, both wounded. {B} breaks away and disappears. The score remains unsettled.",
+        "text": "{A} finally catches up to {B}, and the fight is ugly. Both are cut and exhausted. {B} breaks loose and runs, and {A} can't follow.",
         "A_effects": { "wound": true, "thirst": 8, "hunger": 6 },
         "B_effects": { "wound": true, "thirst": 8, "hunger": 6 }
       }
@@ -1132,17 +1132,17 @@
     },
     "outcomes": {
       "A_wins": {
-        "text": "The water source is a trickle between two rocks — barely enough for one. {A} and {B} arrive at exactly the same moment. There is no pretense of negotiation. {A} drinks alone.",
+        "text": "The only water left is a trickle between two rocks, barely enough for one. {A} and {B} get there together. Nobody talks. {A} kills {B}, then drinks.",
         "A_effects": { "thirst_restore": 60, "kills": 1 },
         "B_effects": { "dead": true, "cause": "killed by {A} at the last water source" }
       },
       "B_wins": {
-        "text": "Two tributes, one last trickle of water. {B} gets there a step ahead, and when {A} tries to force them aside, {B} fights with the ferocity of someone who has nothing left to lose. {A} does not get up.",
+        "text": "{A} and {B} reach the last trickle of water at the same time. {A} tries to shove {B} aside. {B} fights like there's nothing left to lose, and {A} dies on the rocks.",
         "A_effects": { "dead": true, "cause": "killed by {B} at the last water source" },
         "B_effects": { "thirst_restore": 60, "kills": 1 }
       },
       "escape": {
-        "text": "{A} and {B} fight savagely over the trickle of water. Neither wins cleanly — both stagger away bleeding, the water pooling uselessly below the rocks.",
+        "text": "{A} and {B} fight over a trickle of water between two rocks. Both get hurt, neither can hold the spot, and both stagger away bleeding and still thirsty.",
         "A_effects": { "wound": true, "thirst": 3 },
         "B_effects": { "wound": true, "thirst": 3 }
       }
@@ -1161,7 +1161,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} follows a sound they've been chasing for an hour — the quiet rattle of moving water over rocks. The stream is cold and clear. {A} drinks until they can't drink anymore.",
+        "text": "After an hour of following the sound of running water, {A} finds a cold, clear stream. {A_He} lies on the rocks and drinks until {A_his} stomach hurts.",
         "A_effects": { "thirst_restore": 55, "status_remove": ["Parched", "Thirsty"] }
       }
     }
@@ -1179,7 +1179,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} finds a flattened campsite — cold ash, a bent nail, the ghost of shelter. And beneath a flat rock nearby, a cloth-wrapped bundle of dried food, left by whoever was here before. {A} doesn't wonder what happened to them.",
+        "text": "Under a flat rock at an abandoned campsite, {A} finds a cloth bundle of dried meat. {A_He} eats some right there and packs the rest. {A_He} tries not to think about who left it.",
         "A_effects": { "hunger_restore": 40, "add_item": "dried_meat", "status_remove": "Starving" }
       }
     }
@@ -1197,7 +1197,7 @@
     "conditions": { "A": { "alive": true, "min_PER": 8 } },
     "outcomes": {
       "success": {
-        "text": "{A} climbs twenty feet into the branches and scans the valley below. There — a dark smudge against the green, perhaps a quarter-mile south. Berry bushes, heavy with fruit.",
+        "text": "From high in a tree, {A} spots a patch of berry bushes a quarter-mile south. {A_He} climbs down, walks there, and eats until {A_his} hands are stained purple.",
         "A_effects": { "hunger_restore": 30, "thirst_restore": 10, "status_remove": "Hungry" }
       }
     }
@@ -1215,11 +1215,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} wades into the shallows and stands motionless for twenty minutes, arms poised. When the fish drifts beneath their shadow, the strike is perfect.",
+        "text": "{A} stands still in the shallows for twenty minutes. When a fish drifts close, {A_he} grabs it with both hands and throws it onto the bank. {A_He} eats the whole thing.",
         "A_effects": { "hunger_restore": 50, "status_remove": ["Starving", "Hungry"] }
       },
       "fail": {
-        "text": "{A} stands in the river for an hour, hands ready. The fish are elusive or absent. They emerge cold and no less hungry, having spent more energy than they gained.",
+        "text": "For an hour, {A} stands in the river waiting for fish that never come. {A_He} climbs out soaked, cold, and hungrier than when {A_he} started.",
         "A_effects": { "hunger": 3, "thirst": 3 }
       }
     }
@@ -1237,11 +1237,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} sets a simple loop of twisted grass across a game trail and returns to find it sprung. Small, but enough. They eat before moving camp.",
+        "text": "{A} twists grass into a snare and sets it across a game trail. When {A_he} comes back, there's a rabbit in it. {A_He} cooks it fast and eats before moving on.",
         "A_effects": { "hunger_restore": 40, "status_remove": "Hungry" }
       },
       "fail": {
-        "text": "{A} sets a snare and returns two hours later. The trigger has been sprung. The trap is empty. Something — or someone — was here and took the game.",
+        "text": "Two hours after setting a snare, {A} comes back to find it sprung and empty. Something took the catch first. {A_He} goes without.",
         "A_effects": { "hunger": 2 }
       }
     }
@@ -1259,7 +1259,7 @@
     "conditions": { "A": { "alive": true, "min_PER": 9 } },
     "outcomes": {
       "success": {
-        "text": "{A} notices a seam of wet moss on a rock face — a telltale sign. Digging carefully, they find a cold spring hidden below the surface. Pure, constant, invisible. {A} fills everything they have.",
+        "text": "Wet moss on a rock face tells {A} where to dig. A cold spring bubbles up under the dirt. {A_He} drinks deep and fills a water bottle to carry.",
         "A_effects": { "thirst_restore": 70, "status_remove": ["Parched", "Thirsty"], "add_item": "water_bottle" }
       }
     }
@@ -1277,11 +1277,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} crouches over a cluster of mushrooms at the base of a rotting log, turning each one carefully. They know the difference between edible and deadly — not from training, but from home. They eat safely.",
+        "text": "{A} crouches by a rotting log and sorts through a cluster of mushrooms, one by one. {A_He} knows these from back home. {A_He} eats the safe ones and feels fine.",
         "A_effects": { "hunger_restore": 35, "status_remove": "Hungry" }
       },
       "fail": {
-        "text": "{A} forages for mushrooms and finds plenty, but their knowledge is imperfect. After eating, something feels wrong. They've been sick before. They'll survive this — but barely.",
+        "text": "{A} eats a handful of mushrooms {A_he} thought were safe. Within an hour {A_he} is doubled over, vomiting into the dirt. {A_He} lives, but {A_he} is weak and shaking.",
         "A_effects": { "wound": true, "thirst": 8, "hunger": 3 }
       }
     }
@@ -1299,7 +1299,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} spots something half-buried in the underbrush not far from the cornucopia site — kicked away in the opening chaos and never claimed. Someone's loss is {A}'s windfall.",
+        "text": "Near the Cornucopia, {A} finds supplies half-buried in the brush, kicked there during the opening fight and never picked up. {A_He} grabs them and leaves quickly.",
         "A_effects": { "add_item": "random_item" }
       }
     }
@@ -1317,7 +1317,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "A silver parachute descends through the canopy above {A}, spinning gently until it catches a branch. {A} pulls the package free. Inside, something from home — or close enough.",
+        "text": "A silver parachute drifts down through the trees and snags on a branch above {A}. {A_He} climbs up and pulls it free. Someone out there sent {A_him} supplies.",
         "A_effects": { "add_item": "random_item" }
       }
     }
@@ -1335,11 +1335,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} finds a hollow tree with a low, constant hum. Working carefully — ignoring the stings — they extract dark honeycomb from deep in the cavity. Sweet and thick. It is the best thing they have tasted in days.",
+        "text": "{A} reaches into a humming hollow tree and pulls out dark honeycomb, ignoring the stings. {A_He} eats it on the spot. It's the best thing {A_he}'s tasted in days.",
         "A_effects": { "hunger_restore": 40, "thirst_restore": 15 }
       },
       "fail": {
-        "text": "{A} disturbs a hive without enough care. The swarm pours out in a fury. They run for ten minutes before they lose them, stung and no less hungry.",
+        "text": "{A} pokes at a beehive too hard. The swarm comes out after {A_him}, and {A_he} runs for ten minutes before losing them. {A_His} face and arms swell with stings.",
         "A_effects": { "wound": true, "thirst": 4, "hunger": 3 }
       }
     }
@@ -1357,7 +1357,7 @@
     "conditions": { "A": { "alive": true, "min_PER": 8 } },
     "outcomes": {
       "success": {
-        "text": "{A} digs along a riverbank until their fingers find the dense, starchy weight of edible tubers. They fill their pockets before moving on, chewing as they walk.",
+        "text": "Digging along a riverbank, {A} finds a cluster of edible roots. {A_He} stuffs {A_his} pockets and chews on one as {A_he} walks.",
         "A_effects": { "hunger_restore": 35, "status_remove": "Hungry" }
       }
     }
@@ -1375,7 +1375,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "A brief, arena-made shower passes over {A}'s position. They tip every container they have toward the sky and wait. It isn't much. It is enough.",
+        "text": "A short rain shower passes over {A}. {A_He} holds up every container {A_he} has and catches what {A_he} can. It's only a few mouthfuls, but {A_he} drinks them gratefully.",
         "A_effects": { "thirst_restore": 30, "status_remove": "Thirsty" }
       }
     }
@@ -1393,11 +1393,11 @@
     "conditions": { "A": { "alive": true, "has_item": "rope" } },
     "outcomes": {
       "success": {
-        "text": "{A} fashions a sling from a length of rope and finds a clearing full of small animals. After several misses, patience prevails. They eat well.",
+        "text": "{A} turns a length of rope into a sling and hunts a clearing full of small animals. {A_He} misses a lot, then finally lands a hit. {A_He} eats well tonight.",
         "A_effects": { "hunger_restore": 45, "status_remove": ["Starving", "Hungry"] }
       },
       "fail": {
-        "text": "{A} spends an hour slinging rocks at anything that moves and hits nothing. The animals scatter. The arena is not generous today.",
+        "text": "{A} spends an hour whipping rocks from a rope sling at anything that moves. {A_He} doesn't hit a single thing. {A_He} gives up tired and empty-handed.",
         "A_effects": { "hunger": 3, "thirst": 4 }
       }
     }
@@ -1415,11 +1415,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} notices that a flat stone has been moved recently — the soil beneath it still loose, the rock slightly displaced. Buried below: a cache someone left for themselves and never came back for. {A} takes it without ceremony.",
+        "text": "{A} notices a flat stone that's been moved recently. Underneath, someone buried food and gear and never came back for it. {A_He} takes all of it.",
         "A_effects": { "add_item": "random_food", "add_item_2": "random_tool" }
       },
       "fail": {
-        "text": "{A} follows a hunch — a marked tree, a suspicious mound — but finds nothing. The arena plays with perception as readily as it plays with lives.",
+        "text": "A marked tree and a suspicious mound convince {A} something is buried nearby. {A_He} digs for an hour and finds nothing but dirt.",
         "A_effects": { "hunger": 2, "thirst": 3 }
       }
     }
@@ -1437,7 +1437,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "Beneath a tarpaulin stretched between two trees — crude but deliberate — {A} finds a stash of weapons. Left by whom is irrelevant. {A} takes what they can carry.",
+        "text": "Under a tarp strung between two trees, {A} finds a small pile of weapons. {A_He} doesn't wait to see who they belong to. {A_He} takes one and goes.",
         "A_effects": { "add_item": "random_weapon" }
       }
     }
@@ -1455,7 +1455,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} spends the afternoon in unglamorous labor — cutting branches, packing mud, weaving leaves — building something that will keep the wind off and the rain out. It won't last long. Neither will they, if they don't rest.",
+        "text": "{A} spends the afternoon cutting branches, packing mud, and weaving leaves into a lean-to. It's ugly, but it keeps the wind and rain off. {A_He} crawls inside, exhausted.",
         "A_effects": { "status_add": "Sheltered", "hunger": 4, "thirst": 5 }
       }
     }
@@ -1473,11 +1473,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} finds a low cave mouth half-hidden by hanging vegetation. The interior is dry, dark, and defensible — one entrance, good sight lines. For the first time since the arena began, they feel something close to safe.",
+        "text": "Behind a curtain of hanging vines, {A} finds a small dry cave with one entrance. {A_He} settles in with {A_his} back to the rock. For once, {A_he} feels almost safe.",
         "A_effects": { "status_add": "Sheltered" }
       },
       "fail": {
-        "text": "{A} searches the cliff faces for a cave they were certain they'd spotted earlier. They find nothing. The arena's topography is deceptive. They make camp in the open.",
+        "text": "{A} searches the cliffs for a cave {A_he} was sure {A_he} saw earlier. It isn't there. {A_He} ends up sleeping in the open.",
         "A_effects": { "hunger": 3, "thirst": 3 }
       }
     }
@@ -1495,7 +1495,7 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} finds an abandoned camp — cold ash, a flattened sleeping area, something left in a hurry. They don't dwell on what happened here. They claim the shelter and check the perimeter.",
+        "text": "{A} stumbles onto an abandoned camp. Whoever was here left fast and left food behind. {A_He} pockets it, checks the area, and moves in.",
         "A_effects": { "status_add": "Sheltered", "add_item": "random_food" }
       }
     }
@@ -1513,11 +1513,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "An arena-manufactured storm breaks over {A}'s position without warning. They find a hollow and wedge themselves inside, soaked but sheltered. When it passes, they are cold, shaking, and still alive.",
+        "text": "A storm hits with no warning. {A} jams {A_himself} into a hollow in the rocks and waits it out. {A_He} comes out soaked and shivering, but unhurt.",
         "A_effects": { "hunger": 4, "thirst": -10 }
       },
       "fail": {
-        "text": "The storm catches {A} in the open. By the time it passes, they are soaked through, hypothermic, and shaking uncontrollably. The arena seems satisfied.",
+        "text": "The storm catches {A} with nowhere to hide. Freezing rain soaks through everything. When it ends, {A_he} can't stop shaking and {A_his} fingers won't work right.",
         "A_effects": { "wound": true, "hunger": 6, "thirst": 3, "status_remove": "Sheltered" }
       }
     }
@@ -1535,11 +1535,11 @@
     "conditions": { "A": { "alive": true, "has_item": "flint" } },
     "outcomes": {
       "success": {
-        "text": "{A} weighs the exposure risk and decides warmth wins. The fire catches cleanly, small but steady. No one finds them tonight. The warmth slowly unknots something deep in their chest.",
+        "text": "{A} risks a small fire with {A_his} flint. Nobody comes. {A_He} dries off, warms up, and cleans {A_his} injuries by the heat. {A_He} feels human again.",
         "A_effects": { "heal_wound": true, "hunger": 3, "thirst": 3 }
       },
       "fail": {
-        "text": "{A} lights a fire for warmth. The smoke column rises straight and visible for miles. By the time they notice the distant figure watching from the ridge, the damage is done.",
+        "text": "{A} strikes {A_his} flint and gets a fire going. The smoke rises straight up, easy to see for miles. Too late, {A_he} spots someone on the ridge watching.",
         "A_effects": { "hunger": 3, "thirst": 3, "status_add": "Exposed" }
       }
     }
@@ -1557,7 +1557,7 @@
     "conditions": { "A": { "alive": true, "min_AGI": 8 } },
     "outcomes": {
       "success": {
-        "text": "{A} climbs to the highest point in their section of the arena and lies flat, scanning the landscape below. Three tributes, four water sources, two smoke columns. They descend with better intelligence than any weapon could provide.",
+        "text": "{A} climbs to the highest point nearby and lies flat on the rock. {A_He} counts three tributes, four water sources, and two campfires. {A_He} climbs down knowing a lot more.",
         "A_effects": { "PER_change": 1, "hunger": 3, "thirst": 4 }
       }
     }
@@ -1575,11 +1575,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "{A} sets their camp with paranoid precision — no sight lines from any approach, no trail leading in, no sign that anyone has been here. They sleep with one eye open, as they always do.",
+        "text": "{A} picks a campsite no one can see from any direction and brushes out {A_his} tracks behind {A_him}. Nobody will find {A_him} here unless they trip over {A_him}.",
         "A_effects": { "status_add": "Hidden", "hunger": 3, "thirst": 3 }
       },
       "fail": {
-        "text": "{A} works to conceal their camp but the terrain won't cooperate — the ground is too open, the vegetation too sparse. They settle for mediocre cover and hope for the best.",
+        "text": "{A} tries to hide {A_his} camp, but the ground is too open and the brush too thin. {A_He} settles for bad cover and hopes nobody walks by.",
         "A_effects": { "hunger": 3, "thirst": 3 }
       }
     }
@@ -1597,11 +1597,11 @@
     "conditions": { "A": { "alive": true, "min_AGI": 9 } },
     "outcomes": {
       "success": {
-        "text": "{A} finds an ancient tree with a natural platform in its upper branches — a fork of three huge limbs at forty feet. They lash themselves in loosely and settle above the world. Nothing that walks the ground tonight will reach them.",
+        "text": "Forty feet up an old tree, {A} finds a wide fork of branches. {A_He} wedges {A_himself} in and settles down. Nothing on the ground can reach {A_him} up here.",
         "A_effects": { "status_add": "Sheltered", "status_add_2": "Hidden", "hunger": 3, "thirst": 4 }
       },
       "fail": {
-        "text": "{A} attempts to climb to a high platform in the branches but loses their grip halfway up. The fall is unpleasant. They sleep on the ground.",
+        "text": "Halfway up a tall tree, {A} loses {A_his} grip and falls. {A_He} hits the ground hard and lies there gasping. {A_He} sleeps on the ground, bruised and aching.",
         "A_effects": { "wound": true, "hunger": 3, "thirst": 3 }
       }
     }
@@ -1623,12 +1623,12 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} approaches {B} with hands open and voice steady — no weapon, no threat. They make the offer plainly. {B} considers for a long moment, then nods. Two is better than one, out here.",
+        "text": "{A} walks up to {B} with empty hands and asks to team up. {B} thinks about it for a long moment, then nods. {A} and {B} are allies now.",
         "A_effects": { "alliance_form": true },
         "B_effects": {}
       },
       "fail": {
-        "text": "{A} extends an offer of alliance to {B}. {B} stares at them for a long moment, then walks away without a word. {A} watches them go.",
+        "text": "{A} offers {B} an alliance. {B} stares at {A} for a long moment, then turns and walks off without a word.",
         "A_effects": {},
         "B_effects": {}
       }
@@ -1651,7 +1651,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} divides their last ration without being asked — an even split, wordlessly. {B} eats their half. Neither thanks the other. It doesn't require thanks.",
+        "text": "Without being asked, {A} splits {A_his} last ration in half and hands one piece to {B}. They eat in silence. Neither of them says thank you. Neither needs to.",
         "A_effects": { "hunger_restore": 20 },
         "B_effects": { "hunger_restore": 20, "status_remove": "Hungry" }
       }
@@ -1674,7 +1674,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} pulls {B} aside and lowers their voice. 'Two of them, to the east, maybe half a mile. They have the bow.' {B} files it away. The information is worth more than a weapon.",
+        "text": "\"Two of them, east, half a mile. They've got the bow,\" {A} tells {B} quietly. {B} nods and keeps it in mind. Knowing that could keep them both alive.",
         "A_effects": {},
         "B_effects": { "PER_change": 1 }
       }
@@ -1697,7 +1697,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} kneels beside {B} and tends to their wounds without ceremony. It is not graceful work, but it is careful. When it's done, {B} can move again without wincing.",
+        "text": "{A} kneels next to {B}, cleans {B_his} wounds, and binds them tight. It's not pretty work, but it holds. Afterward, {B} can walk without wincing.",
         "A_effects": { "hunger": 2, "thirst": 3 },
         "B_effects": { "heal_wound": true, "status_remove": "Wounded" }
       }
@@ -1720,7 +1720,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "The alliance gathers around {A}'s small fire. {B} produces food. Someone else produces water. For twenty minutes, the arena recedes. They eat together, quietly, like people.",
+        "text": "{A}'s alliance gathers around a small fire. {B} brings out food, and everyone shares water. For twenty minutes they eat together and talk like normal kids.",
         "A_effects": { "hunger_restore": 25, "thirst_restore": 15, "status_remove": "Hungry" },
         "B_effects": { "hunger_restore": 25, "thirst_restore": 15, "status_remove": "Hungry" }
       }
@@ -1743,7 +1743,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} and {B} agree to split up and cover more ground before nightfall. They synchronize on a meeting point and separate into the trees. For now, the plan feels sound.",
+        "text": "{A} and {B} agree to split up and scout more ground before dark. They pick a spot to meet later and head off in different directions.",
         "A_effects": { "PER_change": 1 },
         "B_effects": { "PER_change": 1 }
       }
@@ -1767,7 +1767,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} watches {B} across the camp — the way they angled their body during the last conversation, the inventory check they did when they thought no one was watching. The suspicion has roots now. {A} doesn't say anything. Not yet.",
+        "text": "{A} catches {B} counting the group's supplies when {B} thinks nobody is looking. {A} doesn't say anything about it. But {A} doesn't trust {B} the same way anymore.",
         "A_effects": {},
         "B_effects": { "alliance_stability_change": -20 }
       }
@@ -1790,7 +1790,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} and {B} argue over the last piece of food. It is not about the food. It never is — it is about fear, and exhaustion, and the growing awareness that only one of them can win this. Neither backs down. The argument ends without resolution, and the food sits between them, untouched.",
+        "text": "Starving, {A} and {B} argue over the last piece of food. Voices rise. Neither backs down. When they finally stop shouting, the food is still sitting there and nobody has eaten it.",
         "A_effects": { "hunger": 3, "alliance_stability_change": -25 },
         "B_effects": { "hunger": 3 }
       }
@@ -1814,7 +1814,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} notices the shape under {B}'s pack — the outline of something that wasn't there this morning. Food. {B} has been holding back. {A} says nothing, but files it carefully away.",
+        "text": "{A} spots a lump under {B}'s pack that wasn't there this morning. Food. {B} has been holding out on the group. {A} keeps quiet, but {A} is angry.",
         "A_effects": { "alliance_stability_change": -35 },
         "B_effects": {}
       }
@@ -1838,7 +1838,7 @@
     },
     "outcomes": {
       "success": {
-        "text": "{A} watches {B} sleep. They are aware of the knife at their hip. They are aware of how easy it would be. The thought is not new — it has been sharpening for days. {A} puts their hand on the knife. Then removes it. Then lies back and stares at the sky. Not tonight.",
+        "text": "{A} watches {B} sleep, one hand resting on {A_his} weapon. It would be so easy. After a long minute, {A} lets go and lies back down. Not tonight.",
         "A_effects": { "alliance_stability_change": -15 },
         "B_effects": {}
       }
@@ -1857,11 +1857,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "The smell of smoke arrives before the sound of the fire. {A} sees the smoke column expanding to the north and runs south without collecting anything. The fire sweeps through their section of the arena in minutes. They emerge on the far side, singed and gasping. Everything they had built burns behind them.",
+        "text": "{A} smells smoke, sees fire to the north, and runs south without grabbing anything. Flames sweep through {A_his} camp minutes later. {A_He} gets out singed and coughing, but in one piece.",
         "A_effects": { "hunger": 6, "thirst": 8, "status_remove": "Sheltered" }
       },
       "fail": {
-        "text": "The fire moves faster than {A} expected. The air becomes hot and thick, and {A} finds themselves briefly inside the smoke. They come out the other side coughing blood, their pack lighter by everything that was in the outer pocket.",
+        "text": "The wildfire moves faster than {A} can run. {A_He} gets caught in thick smoke and burns {A_his} arms pushing through. {A_He} makes it out, but some of {A_his} food burns with {A_his} camp.",
         "A_effects": { "wound": true, "hunger": 8, "thirst": 10, "remove_item": "random_food", "status_remove": "Sheltered" }
       }
     }
@@ -1879,11 +1879,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "A wall of brown water rushes down the gully where {A} has been camped. They grab their pack and scramble up the nearest slope, watching their camp vanish beneath the surge. Cold, dry, alive.",
+        "text": "A wall of muddy water roars down the gully. {A} grabs {A_his} pack and scrambles up the slope just in time. {A_He} watches {A_his} camp disappear under the flood.",
         "A_effects": { "hunger": 4, "thirst": 3, "status_remove": "Sheltered" }
       },
       "fail": {
-        "text": "The flood takes {A}'s camp and comes close to taking {A}. They lose their footing in the current and slam against a rock before grabbing a root. Something in their pack is gone when they finally reach the bank.",
+        "text": "Floodwater rips through {A}'s camp and sweeps {A_him} off {A_his} feet. {A_He} slams into a rock before catching a root and dragging {A_himself} out. Some of {A_his} supplies are gone.",
         "A_effects": { "wound": true, "hunger": 5, "thirst": 4, "remove_item": "random_item", "status_remove": "Sheltered" }
       }
     }
@@ -1901,11 +1901,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "A pack of arena-bred wolves circles {A}'s camp at dusk, pressing closer with each pass. {A} stands their ground, makes themselves large, and screams until the pack loses interest. The supplies are scattered. {A} is not.",
+        "text": "Wolves circle {A}'s camp at dusk, getting closer each time. {A} stands up, waves {A_his} arms, and screams until they back off. {A_His} camp is wrecked, but {A_he} isn't hurt.",
         "A_effects": { "hunger": 4, "thirst": 5, "status_remove": "Sheltered" }
       },
       "fail": {
-        "text": "The wolves take {A}'s food stores and one of their tools before {A} can drive them off. They are bloodied and shaking, left with less than they started the day with.",
+        "text": "Wolves tear into {A}'s camp. One bites {A_his} leg before {A_he} drives the pack off with rocks. They run off with {A_his} food, and {A_his} camp is torn apart.",
         "A_effects": { "wound": true, "remove_item": "random_food", "hunger": 5, "thirst": 5, "status_remove": "Sheltered" }
       }
     }
@@ -1923,11 +1923,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "Something large and fast comes for {A} through the brush — not a wolf, not anything they have a name for. {A} fights it off with whatever is in their hand. They win. The arena registers its displeasure with a distant rumble.",
+        "text": "Something big and fast charges {A} out of the brush, an animal {A_he} can't even name. It claws {A_his} side, but {A_he} fights back hard until it runs off.",
         "A_effects": { "hunger": 5, "thirst": 6, "wound": true }
       },
       "fail": {
-        "text": "The creature is faster than {A} expected. It opens a deep gash before {A} drives it off with fire and noise. The wound will make everything harder from here.",
+        "text": "A huge animal lunges at {A} and rips a deep gash down {A_his} arm. {A_He} chases it off with fire and shouting. The arm is weak now, and it hurts to lift.",
         "A_effects": { "wound": true, "hunger": 6, "thirst": 8, "STR_change": -1 }
       }
     }
@@ -1945,11 +1945,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "The temperature drops by twenty degrees inside an hour — the gamemakers turning a dial somewhere. {A} is underdressed and exposed, but they find shelter quickly and conserve heat. Cold, but functional.",
+        "text": "Within an hour, the temperature drops twenty degrees. {A} finds a sheltered spot, curls up tight, and keeps warm enough. {A_He} is cold and miserable, but okay.",
         "A_effects": { "hunger": 6, "thirst": 4 }
       },
       "fail": {
-        "text": "The cold front catches {A} with nothing — no shelter, no fire, no layers. They spend the night shivering uncontrollably. By morning, the chill has settled into their bones.",
+        "text": "A sudden freeze hits and {A} has no shelter, no fire, and no extra clothes. {A_He} shivers all night. By morning {A_his} fingers are numb and {A_his} chest aches.",
         "A_effects": { "wound": true, "hunger": 8, "thirst": 5 }
       }
     }
@@ -1967,11 +1967,11 @@
     "conditions": { "A": { "alive": true, "min_thirst": 40 } },
     "outcomes": {
       "success": {
-        "text": "{A} crouches over the water source, desperate to drink — then pauses. Something about the color, the smell. They test it on the back of their wrist. Wrong. They stand and walk on thirstier than before.",
+        "text": "Desperate for a drink, {A} kneels at a pool, then stops. The water smells wrong. {A_He} walks away without drinking, even thirstier than before.",
         "A_effects": { "thirst": 3 }
       },
       "fail": {
-        "text": "{A} drinks deeply from a water source that the gamemakers have quietly ruined. The sickness comes on quickly. They have been taught that the arena is not safe. They forgot.",
+        "text": "{A} gulps water from a pool that turns out to be poisoned. Within an hour {A_he} is cramping and throwing up. {A_He} ends up weaker and thirstier than before.",
         "A_effects": { "wound": true, "thirst": 10, "hunger": 3 }
       }
     }
@@ -1989,11 +1989,11 @@
     "conditions": { "A": { "alive": true } },
     "outcomes": {
       "success": {
-        "text": "The hillside above {A} lets go — a grinding roar of stone and dust. {A} sprints sideways out of the slide's path, arriving on the far side caked in gray powder, heart hammering. The arena smiled at them today.",
+        "text": "The hillside above {A} gives way with a roar. {A} sprints sideways and makes it clear, coated in gray dust, heart pounding, but not a scratch on {A_him}.",
         "A_effects": { "hunger": 5, "thirst": 6 }
       },
       "fail": {
-        "text": "The rockslide catches {A} at the canyon's narrowest point. They are pinned beneath a slab for two brutal hours before they work themselves free, scraped raw, one side badly bruised.",
+        "text": "A rockslide pins {A} under a slab in a narrow canyon. It takes {A_him} two hours to wriggle free. {A_He} limps away scraped raw and badly bruised.",
         "A_effects": { "wound": true, "hunger": 8, "thirst": 10 }
       }
     }

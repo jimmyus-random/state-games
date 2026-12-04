@@ -22,6 +22,7 @@ Read this file instead of re-parsing the codebase. Update it when architecture, 
 | `js/ui.js` | All rendering. Reads state only (no mutation). Setup grid, event log, history accordion, sidebar (status colors/icons, alliance + inventory `<details>`), fallen overlay, winner screen ("How It Ended": all events from the final cycle, i.e. `e.cycle === state.cycle`, with the last death tagged "The Final Blow"; then up to 3 Notable Moments from earlier cycles; then a "Spectator's Assessment"). |
 | `js/gamemaster.js` | Settings defaults (`getDefaultSettings`) and "Gamemaster profiles": save/load/delete in `localStorage` key `state_games_profiles`, JSON export/import. |
 | `js/names.js` | Name generation by state's `culture` from `names.json`. |
+| `js/text.js` | Text templating: `fillText` (event `{A}`/`{B}` placeholders, pronouns, weapons) and `fillPronouns` (`{he}`/`{his}`… in backgrounds and eulogies). |
 | `js/faces.js` | DiceBear avatar URL, seeded by tribute name. Currently uses `avataaars` / `avataaars-neutral` styles. |
 | `data/states.json` | 50 states: `name`, `abbreviation`, `region`, `culture`, `neighbors` (neighbors currently unused by code). |
 | `data/roles.json` | 10 roles: hunter, survivalist, strategist, charmer, brute, scout, healer, coward, leader, wildcard. Each: `background_templates` (`{name}`/`{state}`), `attribute_modifiers`, `alliance_modifier`, `starting_item_weights`; wildcard has `is_wildcard: true`. |
@@ -81,12 +82,16 @@ Setup screen: state count slider (2–25), tributes per state (1–4); changing 
   },
   "outcomes": {
     "<success|fail|A_wins|B_wins|escape>": {
-      "text": "{A} ... {B} ...",      // names render as "Name (ST)"
+      "text": "{A} ... {B} ...",      // see "Event text" below
       "A_effects": { /* see below */ }, "B_effects": { }
     }
   }
 }
 ```
+
+**Event text** (`js/text.js`, filled before effects apply). `{A}`/`{B}` give the full "Name (ST)" on first mention and the first name after that (full name every time if both share a first name). `{X_full}` and `{X_first}` force one form. `{X_he|him|his|himself}` are pronouns from gender; capitalize the field (`{X_He}`) to capitalize the word. `{X_weapon}` is the first weapon, lowercased (`bow and arrows`), or `fists`; only write it as `with {X_his} {X_weapon}`. Cause strings follow the same rule (full name on first mention).
+
+**Writing style** (owner's choice): gritty, blunt young-adult voice. Present tense, short plain sentences, and the outcome always explicit (who died, who got hurt, who got what), usually 15 to 30 words. No aphorisms, coy hints, em dashes or purple prose. In two-tribute sentences, use names rather than subject/object pronouns, since both may be the same gender. Don't use terms or quotes from *The Hunger Games* (no "Gamemakers", "Capitol", "May the odds…"); the game's text must be original.
 
 **Effects keys**: `dead` + `cause` (supports `{A}`/`{B}`), `kills` (put on the killer), `hunger`/`thirst` (add), `hunger_restore`/`thirst_restore` (subtract), `wound`, `heal_wound`, `add_item`/`add_item_2` (item id or `random_weapon|random_food|random_tool|random_item`), `remove_item` (id or `random_food|random_item`), `status_add`/`status_add_2`/`status_remove` (string or array; e.g. `Sheltered`, `Hidden`), `alliance_break`, `alliance_stability_change`, `<STAT>_change`, `alliance_form` (A and B join one alliance; see Mechanics).
 

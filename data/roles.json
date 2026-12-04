@@ -4,9 +4,9 @@
     "name": "Hunter",
     "description": "Skilled tracker and predator, comfortable in the wilderness.",
     "background_templates": [
-      "{name} grew up hunting deer in the forests of {state}, able to track prey for miles before moving in for the kill. The arena is just another stretch of wilderness.",
-      "{name} learned to set snares before they could read, raised by a family that lived entirely off the land in {state}. Hunger has never been a stranger.",
-      "From {state}, {name} spent every autumn in the deep woods, learning patience and precision. They have never hesitated at the final moment."
+      "{name} grew up hunting deer in the woods outside a small town in {state}. {He} can track an animal for miles. {He} has never missed a shot that mattered.",
+      "{name}'s family in {state} lived off what they could trap and shoot. {He} was setting snares at six. {He} knows what being hungry feels like.",
+      "Every fall, {name} disappeared into the backcountry of {state} for weeks at a time. {He} came home with meat and no stories. {He} doesn't hesitate."
     ],
     "attribute_modifiers": { "STR": 3, "AGI": 2, "PER": 2, "INT": 0, "WIS": 0, "CHA": -1, "CON": 1 },
     "alliance_modifier": 0,
@@ -17,9 +17,9 @@
     "name": "Survivalist",
     "description": "Expert at finding food, water, and shelter in any terrain.",
     "background_templates": [
-      "{name} once spent three weeks alone in the wilderness of {state} with nothing but a knife and the clothes on their back — and came out heavier than they went in.",
-      "Growing up in rural {state}, {name} was taught that the land provides everything you need, if you know where to look. They always know where to look.",
-      "{name} has survived every extreme {state} could throw at them: floods, droughts, and blizzards. The arena is just one more test."
+      "{name} once spent three weeks alone in the backcountry of {state} with a knife and the clothes on {his} back. {He} came out heavier than {he} went in.",
+      "{name} grew up in rural {state}, where you learn which plants you can eat and where the water is. {He} always knows where the water is.",
+      "{name} has lived through floods, droughts, and blizzards in {state}. {He} doesn't panic. {He} gets to work."
     ],
     "attribute_modifiers": { "STR": 0, "AGI": 1, "PER": 3, "INT": 1, "WIS": 2, "CHA": -1, "CON": 2 },
     "alliance_modifier": 5,
@@ -30,9 +30,9 @@
     "name": "Strategist",
     "description": "Calculating and methodical, plans several moves ahead.",
     "background_templates": [
-      "{name} won the state chess championship three years running and can read a situation the way most people read a book — quickly and completely. From {state}, they came prepared.",
-      "While others from {state} trained their bodies, {name} trained their mind. Every decision is a calculation. The arena is solvable.",
-      "{name} has spent years studying conflict, history, and human behavior in {state}. They know what people do when they are afraid — and they know how to use it."
+      "{name} won the {state} chess championship three years in a row. {He} watches people the way {he} watches a board, looking for the mistake.",
+      "While other kids in {state} trained for sports, {name} read. History, war, psychology. {He} thinks the arena is a problem {he} can solve.",
+      "{name} has spent years studying how people act when they're scared. {He} knows what they'll do before they do it, and {he} plans around it."
     ],
     "attribute_modifiers": { "STR": -1, "AGI": 0, "PER": 1, "INT": 3, "WIS": 3, "CHA": 1, "CON": -1 },
     "alliance_modifier": 10,
@@ -43,9 +43,9 @@
     "name": "Charmer",
     "description": "Naturally charismatic, forges alliances and reads people effortlessly.",
     "background_templates": [
-      "{name} could talk their way out of anything back in {state}. They have been doing it since childhood and they have never met a stranger they couldn't befriend.",
-      "Raised in a large family in {state}, {name} learned early that cooperation keeps everyone alive. They are the person who makes you feel like the most important person in the room.",
-      "From {state}, {name} has always known that the most dangerous weapon is trust — and they know exactly how to earn it."
+      "{name} could talk {his} way out of anything back in {state}. Teachers, cops, angry parents. {He} has never met a stranger {he} couldn't win over.",
+      "{name} grew up the middle kid of seven in {state}. {He} learned early that people protect the ones they like. Everyone likes {name}.",
+      "Back in {state}, {name} was everyone's friend. {He} remembers names, asks the right questions, and makes people want to trust {him}."
     ],
     "attribute_modifiers": { "STR": -1, "AGI": 0, "PER": 0, "INT": 1, "WIS": 2, "CHA": 4, "CON": 0 },
     "alliance_modifier": 20,
@@ -56,9 +56,9 @@
     "name": "Brute",
     "description": "Massively powerful but prone to impulsive decisions.",
     "background_templates": [
-      "{name} has been the largest person in every room they've ever entered. From {state}, they come to the arena with hands like sledgehammers and a temper to match.",
-      "In {state}, {name} once flipped a truck off a frozen road with their bare hands. No one asked them to. That is the kind of tribute they are.",
-      "{name} grew up working the hardest labor {state} had to offer. Their body is a weapon, blunt and reliable. Strategy is for people who aren't strong enough."
+      "{name} has been the biggest person in every room {he} has walked into in {state}. {He} has heavy hands and a short temper.",
+      "Back in {state}, {name} once pulled a stuck truck out of a ditch with a rope and {his} own back. People in town still talk about it.",
+      "{name} grew up hauling lumber and hay bales in {state}. {He} isn't much for plans. {He} is very good at hitting things."
     ],
     "attribute_modifiers": { "STR": 4, "AGI": -1, "PER": 0, "INT": -2, "WIS": -1, "CHA": 0, "CON": 3 },
     "alliance_modifier": -10,
@@ -69,9 +69,9 @@
     "name": "Scout",
     "description": "Blindingly fast and perceptive, master of movement and escape.",
     "background_templates": [
-      "{name} ran track in {state} and would have competed nationally if the selection had not come first. They have never been caught if they did not want to be.",
-      "From {state}, {name} spent their youth running the hills and ridgelines, learning every inch of the terrain. They move through the world like smoke.",
-      "{name} worked as a courier through the roughest parts of {state} — fast, quiet, and gone before you knew they were there."
+      "{name} ran track in {state} and was on {his} way to a national meet before the selection. Nobody catches {him} unless {he} lets them.",
+      "{name} spent {his} childhood running the hills and ridgelines of {state}. {He} moves fast and quiet, and {he} sees everything.",
+      "{name} worked as a bike courier in the worst parts of {state}. {He} is quick, quiet, and gone before you notice {he} was there."
     ],
     "attribute_modifiers": { "STR": 1, "AGI": 4, "PER": 2, "INT": 0, "WIS": 1, "CHA": 0, "CON": -1 },
     "alliance_modifier": 0,
@@ -82,9 +82,9 @@
     "name": "Healer",
     "description": "Medically trained, sustains themselves and allies through injury.",
     "background_templates": [
-      "{name} trained as a field medic in {state} and has seen more than their share of wounds. They know precisely what the human body can survive — and what it cannot.",
-      "From a family of healers in {state}, {name} grew up treating injuries that most would consider fatal. They carry knowledge no inventory can replicate.",
-      "{name} worked the emergency wards in {state} for two years before the selection. They have held lives together with nothing but their hands and their training."
+      "{name} trained as an EMT in {state} and has seen more injuries than most doctors. {He} knows what a body can survive and what it can't.",
+      "{name} comes from a family of nurses in {state}. {He} was stitching up cousins at the kitchen table by age twelve.",
+      "{name} worked nights in an emergency room in {state} for two years. {He} has kept people alive with tape, pressure, and nothing else."
     ],
     "attribute_modifiers": { "STR": -1, "AGI": 0, "PER": 1, "INT": 2, "WIS": 3, "CHA": 2, "CON": 2 },
     "alliance_modifier": 15,
@@ -95,9 +95,9 @@
     "name": "Coward",
     "description": "Avoids confrontation at all costs — and survives longer for it.",
     "background_templates": [
-      "{name} has never won a fight, but they have never lost one either — because they always ran. From {state}, they come to the arena having perfected the art of disappearing.",
-      "In {state}, everyone dismissed {name} as timid. What they missed was that {name} has thought more carefully about survival than anyone they have ever met.",
-      "{name} spent their childhood hiding from bigger kids in {state} and found that the wilderness is a far better place to hide than any building. They have been invisible ever since."
+      "{name} has never won a fight in {state}. {He} has never lost one either, because {he} always runs. {He} is very good at running.",
+      "Everyone in {state} wrote {name} off as timid. They missed the part where {he} thinks about staying alive more than anyone {he} knows.",
+      "{name} spent {his} childhood in {state} hiding from bigger kids. {He} learned that the woods are a better place to hide than any building."
     ],
     "attribute_modifiers": { "STR": -2, "AGI": 3, "PER": 1, "INT": 1, "WIS": 0, "CHA": -1, "CON": 0 },
     "alliance_modifier": -5,
@@ -108,9 +108,9 @@
     "name": "Leader",
     "description": "Commands loyalty naturally and elevates everyone around them.",
     "background_templates": [
-      "{name} captained every team they ever joined in {state} and never once lost a vote for the leadership position. They are the person everyone follows without being asked.",
-      "From {state}, {name} has the rare ability to make strangers feel like allies within minutes. It is not manipulation — it is something rarer. They actually care.",
-      "{name} organized relief efforts in {state} after the last big storm. People they had never met worked themselves to exhaustion because {name} asked them to."
+      "{name} was captain of every team {he} joined in {state}. People follow {him} without being asked, and {he} doesn't let them down.",
+      "{name} can make a group of strangers into a team in ten minutes. Back in {state}, people said it wasn't an act. {He} actually cares.",
+      "After the big storm hit {state}, {name} organized the cleanup on {his} block. Grown adults took orders from {him} and didn't complain."
     ],
     "attribute_modifiers": { "STR": 1, "AGI": 0, "PER": 1, "INT": 1, "WIS": 2, "CHA": 3, "CON": 1 },
     "alliance_modifier": 25,
@@ -121,9 +121,9 @@
     "name": "Wildcard",
     "description": "Unpredictable. Statistics are meaningless. Anything is possible.",
     "background_templates": [
-      "Nobody from {state} quite knows what to make of {name}. They have done things that shouldn't work, survived things that should have killed them, and defied prediction at every turn.",
-      "{name} arrived from {state} without a training score anyone could agree on. The judges argued for three days. No consensus was reached. They are simply {name}.",
-      "From {state}, {name} is the tribute that no one planned for. Career tributes have studied strategy for years; none of their models account for someone like this."
+      "Nobody in {state} knows what to make of {name}. {He} has done things that shouldn't work and walked away from things that should have killed {him}.",
+      "{name} showed up from {state} with no clear strengths and no clear weaknesses. Nobody can predict what {he} will do. Neither can {he}.",
+      "{name} is the tribute from {state} nobody planned for. The others have studied each other for weeks. None of that applies to {name}."
     ],
     "attribute_modifiers": { "STR": 0, "AGI": 0, "PER": 0, "INT": 0, "WIS": 0, "CHA": 0, "CON": 0 },
     "alliance_modifier": 0,

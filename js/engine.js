@@ -1,6 +1,7 @@
 // Core game engine — no DOM access, pure data transformation
 
 import { getFaceUrl } from './faces.js';
+import { fillText, fillPronouns } from './text.js';
 import { generateName, generateGender } from './names.js';
 import {
   createAlliance,
@@ -76,7 +77,7 @@ export function initGame(profile) {
       const name = generateName(state.name, gender, usedNames);
       const role = selectRole(profile.settings.role_weights);
       const attributes = generateAttributes(role);
-      const background = generateBackground(role, name, state.name);
+      const background = generateBackground(role, name, state.name, gender);
       const faceUrl = getFaceUrl(name, gender);
       const allianceLikelihood = computeAllianceLikelihood(attributes, role);
       const startingItems = assignStartingItems(role);
@@ -185,10 +186,10 @@ function computeAllianceLikelihood(attributes, role) {
   return Math.max(0, Math.min(100, base + roleMod + wildMod));
 }
 
-function generateBackground(role, name, stateName) {
+function generateBackground(role, name, stateName, gender) {
   const templates = role.background_templates;
   const template = templates[Math.floor(Math.random() * templates.length)];
-  return template.replace(/{name}/g, name).replace(/{state}/g, stateName);
+  return fillPronouns(template.replace(/{name}/g, name).replace(/{state}/g, stateName), { gender });
 }
 
 function assignStartingItems(role) {
@@ -482,20 +483,17 @@ function resolveEvent(evt, tributeA, tributeB, state) {
   const deaths = [];
   const items_changed = [];
 
-  // Substitute text — include state abbreviation after each name
-  const labelA = `${tributeA.name} (${tributeA.state_abbreviation})`;
-  const labelB = tributeB ? `${tributeB.name} (${tributeB.state_abbreviation})` : '';
-  let text = outcome.text
-    .replace(/{A}/g, labelA)
-    .replace(/{B}/g, labelB);
+  // Fill text (and causes of death) before effects, so weapons/items are as they were during the event
+  const text = fillText(outcome.text, tributeA, tributeB);
+  const withCause = fx => fx && fx.cause ? { ...fx, cause: fillText(fx.cause, tributeA, tributeB) } : fx;
+  const effectsA = withCause(outcome.A_effects);
+  const effectsB = withCause(outcome.B_effects);
 
-  // Apply A effects
-  if (outcome.A_effects) {
-    applyEffects(tributeA, outcome.A_effects, deaths, items_changed, tributeA, tributeB, state);
+  if (effectsA) {
+    applyEffects(tributeA, effectsA, deaths, items_changed, tributeA, tributeB, state);
   }
-  // Apply B effects
-  if (outcome.B_effects && tributeB) {
-    applyEffects(tributeB, outcome.B_effects, deaths, items_changed, tributeA, tributeB, state);
+  if (effectsB && tributeB) {
+    applyEffects(tributeB, effectsB, deaths, items_changed, tributeA, tributeB, state);
   }
 
   // Event-driven alliance formation (e.g. "alliance_form": true in A_effects)
@@ -522,10 +520,7 @@ function applyEffects(tribute, effects, deaths, items_changed, tributeA, tribute
   if (effects.dead) {
     tribute.alive = false;
     tribute.cycle_died = state.cycle;
-    const causeRaw = effects.cause || 'unknown causes';
-    tribute.cause_of_death = causeRaw
-      .replace(/{A}/g, `${tributeA.name} (${tributeA.state_abbreviation})`)
-      .replace(/{B}/g, tributeB ? `${tributeB.name} (${tributeB.state_abbreviation})` : '');
+    tribute.cause_of_death = effects.cause || 'unknown causes'; // already filled by resolveEvent
     if (tribute.alliance_id) {
       const idx = state.alliances.findIndex(a => a.id === tribute.alliance_id);
       if (idx >= 0) {
@@ -658,12 +653,12 @@ function formAllianceFromEvent(tributeA, tributeB, state) {
 // once one tribute remains, so starvation can never wipe out the whole field.
 const NATURAL_DEATH_TEXT = {
   starvation: [
-    '{A} has gone too long without food. They lie down to rest and never get up.',
-    'Hunger finally wins. {A} collapses and does not rise again.',
+    '{A} hasn\'t eaten in days. {A_He} lies down to rest and doesn\'t get up.',
+    '{A} is too weak from hunger to keep going. {A_He} collapses and dies where {A_he} falls.',
   ],
   dehydration: [
-    '{A} staggers in search of water that isn\'t there, then falls and stays down.',
-    'Without water, {A}\'s body gives out. They die quietly, alone.',
+    '{A} goes looking for water one more time and doesn\'t find any. {A_He} falls and stays down.',
+    '{A} runs out of water, then out of strength. {A_He} dies alone.',
   ],
 };
 
@@ -687,7 +682,7 @@ function updateHungerThirst(state, phase) {
     const cause = tribute.hunger >= 95 ? 'starvation' : 'dehydration';
     tribute.alive = false;
     tribute.cycle_died = state.cycle;
-    tribute.cause_of_death = cause;
+    tribute.cause_of_death = cause === 'starvation' ? 'starved to death' : 'died of thirst';
     if (tribute.alliance_id) {
       const alliance = state.alliances.find(a => a.id === tribute.alliance_id);
       if (alliance) alliance.members = alliance.members.filter(id => id !== tribute.id);
@@ -700,8 +695,7 @@ function updateHungerThirst(state, phase) {
       event_id: cause,
       phase,
       category: 'environmental',
-      text: lines[Math.floor(Math.random() * lines.length)]
-        .replace(/{A}/g, `${tribute.name} (${tribute.state_abbreviation})`),
+      text: fillText(lines[Math.floor(Math.random() * lines.length)], tribute, null),
       tributes_involved: [tribute.id],
       deaths: [tribute.id],
       items_changed: [],
@@ -743,7 +737,7 @@ function breakFinalAlliance(state, phase) {
     event_id: 'final_alliance_break',
     phase,
     category: 'alliance',
-    text: `${names} are all that remain, and they ${alive.length === 2 ? 'both' : 'all'} know only one of them goes home. The alliance is over.`,
+    text: `${names} are the last ones left. Only one of them can go home, so the alliance is over.`,
     tributes_involved: alive.map(t => t.id),
     deaths: [],
     items_changed: [],
@@ -803,19 +797,19 @@ function checkWinner(state) {
 
 // ─── Eulogy ────────────────────────────────────────────────────────────────────
 const eulogyTemplates = [
-  "{name} of {state} came to these games as a {role}. {bg_line} In the end, they fell {when} — {cause}.",
-  "From {state}, {name} entered the arena as a {role}. {bg_line} The games claimed them {when}, {cause}.",
-  "{name}, tribute from {state}. A {role} to the last. {bg_line} They were lost {when}, {cause}.",
+  "{name}, {state}. A {role}. {bg_line} {He} died {when}, {cause}.",
+  "{name} came from {state} as a {role}. {bg_line} {He} didn't make it. {He} died {when}, {cause}.",
+  "{name} of {state}, the {role}. {bg_line} {His} Games ended {when}: {cause}.",
 ];
 
 function generateEulogy(tribute, cycle) {
   const template = eulogyTemplates[Math.floor(Math.random() * eulogyTemplates.length)];
   const bgSentences = tribute.background.split('. ');
   const bgLine = bgSentences[bgSentences.length - 1] || bgSentences[0];
-  return template
+  return fillPronouns(template, tribute)
     .replace('{name}', tribute.name)
     .replace('{state}', tribute.state)
-    .replace('{role}', tribute.role_name || tribute.role)
+    .replace('{role}', (tribute.role_name || tribute.role).toLowerCase())
     .replace('{bg_line}', bgLine.endsWith('.') ? bgLine : bgLine + '.')
     .replace('{when}', (tribute.cycle_died ?? cycle) === 0 ? 'at the Cornucopia' : `on day ${tribute.cycle_died ?? cycle}`)
     .replace('{cause}', tribute.cause_of_death || 'unknown causes');

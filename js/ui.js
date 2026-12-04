@@ -1,5 +1,7 @@
 // UI rendering — no game state mutation, reads only
 
+import { pronoun } from './text.js';
+
 const ALLIANCE_COLORS = [
   '#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6',
   '#EC4899','#14B8A6','#F97316','#6366F1','#84CC16'
@@ -59,13 +61,13 @@ export function renderTributeGrid(tributes, alliances) {
 
 // ─── Cornucopia ────────────────────────────────────────────────────────────────
 export function renderCornucopiaIntro() {
-  setPhaseHeader('THE CORNUCOPIA', 'The tributes launch off their pedestals. The gong echoes across the arena.');
+  setPhaseHeader('THE CORNUCOPIA', 'The tributes wait on their platforms. When the gong sounds, they run.');
   clearEventLog();
   document.getElementById('btn-next-phase').textContent = 'Sound the Gong →';
 }
 
 export function renderCornucopiaPhase(events) {
-  setPhaseHeader('THE CORNUCOPIA', 'The opening bloodbath.');
+  setPhaseHeader('THE CORNUCOPIA', 'Everyone runs for the supplies. Not everyone makes it back out.');
   appendEvents(events, 'cornucopia');
   document.getElementById('btn-next-phase').textContent = 'Advance to Day 1 →';
 }
@@ -81,7 +83,7 @@ export function renderDayPhase(events, cycle) {
 
 export function renderNightPhase(events, cycle) {
   collapseCurrentPhase();
-  setPhaseHeader(`NIGHT ${cycle}`, 'Darkness falls on the arena.');
+  setPhaseHeader(`NIGHT ${cycle}`, 'It gets dark and cold. Nobody sleeps much.');
   clearEventLog();
   appendEvents(events, 'night');
   document.getElementById('btn-next-phase').textContent = 'Reveal the Fallen →';
@@ -231,47 +233,50 @@ function buildWinnerSummary(tribute, allEvents, allTributes) {
 
 function generateAssessment(tribute, killCount, allianceCount, totalEvents) {
   const role = tribute.role;
-  const name = tribute.name;
+  const name = tribute.name.split(' ')[0];
   const state = tribute.state;
+  const he = pronoun(tribute, 'he'), He = pronoun(tribute, 'He');
+  const his = pronoun(tribute, 'his'), him = pronoun(tribute, 'him');
+  const was = tribute.gender === 'male' || tribute.gender === 'female' ? 'was' : 'were';
 
   // Opening line — based on kill count
   let opening;
   if (killCount >= 5) {
-    opening = `${name} cut through the field without hesitation — the bloodiest victor in recent memory.`;
+    opening = `${name} killed ${killCount} tributes. Nobody else came close.`;
   } else if (killCount >= 3) {
-    opening = `Few tributes could match ${name}'s lethality when the moment demanded it.`;
+    opening = `${name} killed ${killCount} tributes. When ${he} had to fight, ${he} won.`;
   } else if (killCount === 2) {
-    opening = `${name} proved willing to do what was necessary, eliminating threats with cold precision.`;
+    opening = `${name} killed twice, and only when ${he} had to.`;
   } else if (killCount === 1) {
-    opening = `${name} struck exactly once — and that was enough to change the shape of the Games.`;
+    opening = `${name} killed exactly one tribute. It was enough.`;
   } else {
-    opening = `${name} never drew blood. Survival came through patience and endurance, not force — a rarer feat than it sounds.`;
+    opening = `${name} never killed anyone. ${He} hid, ran, and outlasted everyone else.`;
   }
 
   // Middle line — based on alliance activity
   let middle;
   if (allianceCount >= 3) {
-    middle = `They understood that alliances, however temporary, buy time. They played that angle well.`;
+    middle = `${He} kept making allies, and ${he} used every one of them.`;
   } else if (allianceCount >= 1) {
-    middle = `They weren't above cooperation when it served them — but knew better than to trust it completely.`;
+    middle = `${He} took help when ${he} needed it but never trusted it all the way.`;
   } else {
-    middle = `They moved through the arena alone, trusting no one to watch their back.`;
+    middle = `${He} did it alone and never let anyone close.`;
   }
 
   // Closing line — based on role
   const roleLines = {
-    hunter:      `${state} produces good hunters. This one was exceptional.`,
-    survivalist: `The arena tested their survivalist instincts at every turn. They answered each time.`,
-    strategist:  `Patient and calculating, they let others exhaust themselves before making their move.`,
-    charmer:     `Likable to the last — it's hard to target someone you can't bring yourself to dislike.`,
-    brute:       `Raw strength carried them further than raw strength usually does. They were smarter than they looked.`,
-    scout:       `Quick and observant, they were rarely surprised — and never where their enemies expected them to be.`,
-    healer:      `An unconventional victor. Their edge wasn't dominance; it was the ability to outlast every crisis.`,
-    coward:      `No one bet on ${name}. That was their greatest advantage.`,
-    leader:      `They commanded respect from the start. In an arena, respect is a shield — until it isn't.`,
-    wildcard:    `Unpredictable from the first day, they kept every other tribute guessing. That uncertainty was their real weapon.`,
+    hunter:      `${He} hunted in ${state} for years. The arena wasn't that different.`,
+    survivalist: `${He} always found water and always found food. Everyone else ran out first.`,
+    strategist:  `${He} waited while the others wore each other down, then made ${his} move.`,
+    charmer:     `People liked ${him}. It's hard to kill someone you like.`,
+    brute:       `${He} was stronger than everyone else, and smarter than people gave ${him} credit for.`,
+    scout:       `${He} ${was} fast, quiet, and never where anyone expected ${him} to be.`,
+    healer:      `${He} didn't win by hurting people. ${He} won by not dying from what they did to ${him}.`,
+    coward:      `Nobody thought ${name} would win. That's exactly why ${he} did.`,
+    leader:      `People followed ${him} until the very end. Then ${he} was the only one left.`,
+    wildcard:    `Nobody could predict ${him}. Not the other tributes, and not the people watching.`,
   };
-  const closing = roleLines[role] || `${state} can claim their victor with pride.`;
+  const closing = roleLines[role] || `${state} has a winner.`;
 
   return `${opening} ${middle} ${closing}`;
 }
@@ -430,14 +435,14 @@ export function collapseCurrentPhase() {
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 function getDayFlavor(cycle) {
   const lines = [
-    'The arena breathes.',
-    'Another day in the arena.',
-    'The survivors press on.',
-    'The games continue.',
-    'Fewer now. Each one knows it.',
-    'The end draws closer.',
-    'The arena grows quiet — in a dangerous way.',
-    'Only the strongest remain.',
+    'The sun comes up on the first full day.',
+    'Day two. Everyone is hungry now.',
+    'Day three. The easy supplies are gone.',
+    'The arena is getting quieter.',
+    'Fewer tributes now, and they all know it.',
+    'Everyone left has killed or been lucky.',
+    'There are only a few of them left.',
+    'Every day now could be the last one.',
   ];
   return lines[Math.min(cycle - 1, lines.length - 1)];
 }
